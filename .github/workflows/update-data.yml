@@ -30,6 +30,7 @@ jobs:
       ADITUM_EVENT_ID: ${{ vars.ADITUM_EVENT_ID }}
       ADITUM_COUNT_FIELD: ${{ vars.ADITUM_COUNT_FIELD }}
       ADITUM_CATEGORIES: ${{ vars.ADITUM_CATEGORIES }}
+      ADITUM_EXCLUDE: ${{ vars.ADITUM_EXCLUDE }}
       FOREIGN_INPUT: ${{ inputs.foreign }}
     steps:
       - uses: actions/checkout@v4

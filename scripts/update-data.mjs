@@ -11,6 +11,10 @@
 //   ADITUM_CATEGORIES     — коди категорій через кому (за замовч. "participant,guest,military");
 //                           "all" = вся подія
 //
+//   ADITUM_EXCLUDE        — скільки тестових заявок відняти від підсумку (за замовч. 1:
+//                           станом на 08.12.2026 серед тестових записів до «TEST TEST» включно
+//                           лише одна підтверджена заявка Participant потрапляє в лічильник)
+//
 // Аргумент --foreign=N  — записати N у foreigners.json на сьогодні (ручне внесення).
 // Аргумент --check      — лише перевірити доступ і надрукувати квоти, нічого не змінюючи.
 
@@ -21,6 +25,7 @@ const API = "https://app.aditum.id";
 const EVENT_ID = env("ADITUM_EVENT_ID", "01a1df8c-83bd-726c-8df0-37ca7565ec9a");
 const FIELD = env("ADITUM_COUNT_FIELD", "used");
 const CATEGORIES = env("ADITUM_CATEGORIES", "participant,guest,military").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+const EXCLUDE = Number(env("ADITUM_EXCLUDE", "1")) || 0;
 const DATA_FILE = new URL("../data.json", import.meta.url);
 const FOREIGN_FILE = new URL("../foreigners.json", import.meta.url);
 const args = process.argv.slice(2);
@@ -95,7 +100,9 @@ async function main() {
   }
 
   // 2. Загальна кількість з Aditum
-  const total = await getTotal();
+  const raw = await getTotal();
+  const total = Math.max(0, raw - EXCLUDE);
+  if (EXCLUDE) console.log(`Мінус тестові заявки: ${raw} − ${EXCLUDE}`);
   console.log(`Зареєстровано (${FIELD}${CATEGORIES.length ? ", " + CATEGORIES.join("+") : ""}): ${total}`);
   if (CHECK) return;
 
