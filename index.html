@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMF 2027 · Відривний календар реєстрацій</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wall:#e9e2d4;
+    --board:#7a4b2a;
+    --board-dark:#5b3519;
+    --paper:#fbf7ee;
+    --paper-edge:#e8dfcc;
+    --ink:#231f1a;
+    --muted:#7b7166;
+    --red:#c8261d;
+    --ring:#b9b9b9;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:
+      radial-gradient(circle at 20% 10%, rgba(255,255,255,.55), transparent 40%),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.018) 0 2px, transparent 2px 9px),
+      var(--wall);
+    font-family:"PT Serif", Georgia, serif;
+    color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-height:100vh;padding:32px 16px;overflow-x:hidden;
+  }
+  h1{
+    font-family:"Oswald",sans-serif;font-weight:500;letter-spacing:.18em;
+    font-size:13px;text-transform:uppercase;color:var(--muted);margin:0 0 52px;
+  }
+
+  /* ---------- calendar body ---------- */
+  .calendar{position:relative;width:min(340px,88vw);}
+  .nail{
+    position:absolute;top:-26px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#eee,#777 60%,#444);box-shadow:0 2px 3px rgba(0,0,0,.3);z-index:5;
+  }
+  .string{position:absolute;top:-20px;left:50%;width:120px;height:40px;margin-left:-60px;z-index:1;pointer-events:none}
+  .board{
+    position:relative;background:linear-gradient(160deg,var(--board),var(--board-dark));
+    border-radius:10px;padding:46px 18px 22px;
+    box-shadow:0 18px 30px -12px rgba(60,35,15,.55), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .board::before{ /* logo plate */
+    content:"LMF · 2027";position:absolute;top:13px;left:50%;transform:translateX(-50%);
+    font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.35em;color:#f1d9a8;opacity:.85;
+  }
+  .rings{position:absolute;top:30px;left:0;right:0;display:flex;justify-content:center;gap:120px;z-index:6;pointer-events:none}
+  .rings span{width:14px;height:26px;border:3px solid var(--ring);border-radius:8px;border-bottom-color:transparent;box-shadow:0 1px 1px rgba(0,0,0,.3)}
+
+  .pad{position:relative;height:430px;perspective:1100px}
+  .pad::after{ /* thickness of the remaining pad */
+    content:"";position:absolute;left:3px;right:3px;bottom:-7px;height:8px;border-radius:0 0 4px 4px;
+    background:repeating-linear-gradient(180deg,var(--paper) 0 1px,var(--paper-edge) 1px 2px);
+    box-shadow:0 3px 4px rgba(0,0,0,.25);
+  }
+  .stub{ /* remains of torn sheets at the top */
+    position:absolute;top:0;left:0;right:0;height:10px;z-index:4;pointer-events:none;
+    background:var(--paper);
+    clip-path:polygon(0 0,100% 0,100% 60%,96% 100%,92% 55%,88% 95%,84% 50%,80% 100%,76% 60%,72% 90%,68% 45%,64% 100%,60% 55%,56% 95%,52% 50%,48% 100%,44% 60%,40% 90%,36% 50%,32% 100%,28% 55%,24% 95%,20% 45%,16% 100%,12% 60%,8% 90%,4% 50%,0 100%);
+    opacity:0;transition:opacity .4s;
+  }
+  .stub.show{opacity:1}
+
+  /* ---------- sheet ---------- */
+  .sheet{
+    position:absolute;inset:0;background:var(--paper);border-radius:2px 2px 4px 4px;
+    padding:26px 22px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;
+    box-shadow:0 1px 2px rgba(0,0,0,.18);
+    background-image:
+      radial-gradient(circle at 15% 85%, rgba(160,130,80,.07), transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(160,130,80,.06), transparent 40%);
+    transform-origin:50% 0;backface-visibility:hidden;user-select:none;
+  }
+  .sheet::before{ /* perforation */
+    content:"";position:absolute;top:12px;left:10px;right:10px;height:2px;
+    background:radial-gradient(circle,#cfc4ad 1px,transparent 1.4px) 0 0/7px 2px repeat-x;
+  }
+  .sheet.top{z-index:3;cursor:pointer}
+  .sheet.top:hover{transform:rotateX(4deg)}
+  .sheet.top{transition:transform .25s}
+  .month{font-family:"Oswald",sans-serif;font-weight:500;letter-spacing:.3em;font-size:15px;text-transform:uppercase;margin-top:6px}
+  .year{font-size:12px;color:var(--muted);letter-spacing:.2em;margin-top:2px}
+  .day{font-family:"Oswald",sans-serif;font-weight:700;font-size:136px;line-height:1;margin:6px 0 0;letter-spacing:-.02em}
+  .weekday{font-style:italic;font-size:18px;margin-top:2px}
+  .weekend .day,.weekend .weekday,.weekend .month{color:var(--red)}
+  .rule{width:70%;height:0;border-top:1px solid #d8ccb4;border-bottom:1px solid #d8ccb4;padding-top:2px;margin:16px 0 12px}
+  .stat-label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .stat-num{font-family:"Oswald",sans-serif;font-weight:700;font-size:40px;line-height:1.1}
+  .stat-foreign .stat-num{font-size:30px;color:var(--red)}
+  .stat-foreign{margin-top:6px}
+  .delta{margin-top:10px;font-size:13px;color:var(--muted);min-height:18px}
+  .delta b{color:var(--ink)}
+  .foot{margin-top:auto;font-size:11px;color:var(--muted);letter-spacing:.06em}
+  .stamp{
+    position:absolute;right:14px;top:70px;transform:rotate(14deg);
+    border:2px solid var(--red);color:var(--red);border-radius:6px;padding:3px 7px;
+    font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;
+  }
+
+  /* ---------- tearing ---------- */
+  .tearing{animation:tear 1.05s cubic-bezier(.45,.05,.55,.95) forwards;pointer-events:none;z-index:10}
+  @keyframes tear{
+    0%  {transform:rotateX(0) rotate(0);  }
+    18% {transform:rotateX(-14deg) rotate(-2deg) translateY(4px);clip-path:inset(0 0 0 0)}
+    35% {transform:rotateX(-6deg) rotate(4deg) translate(10px,30px);opacity:1}
+    100%{transform:rotateX(55deg) rotate(28deg) translate(160px,620px);opacity:0}
+  }
+
+  .hint{margin-top:26px;font-size:14px;color:var(--muted);text-align:center;min-height:20px}
+  .hint .pulse{display:inline-block;animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{50%{transform:translateY(-3px);color:var(--red)}}
+  .meta{margin-top:8px;font-size:11px;color:#a39888;text-align:center}
+
+  .streak{
+    margin-top:14px;font-family:"Oswald",sans-serif;font-size:13px;letter-spacing:.08em;color:var(--board);
+    background:rgba(255,255,255,.5);padding:6px 12px;border-radius:999px;
+  }
+
+  /* confetti */
+  .confetti{position:fixed;top:-10px;width:8px;height:12px;z-index:50;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+  .error{max-width:340px;text-align:center;color:var(--red);font-size:14px}
+  @media (prefers-reduced-motion:reduce){.tearing{animation-duration:.01s}.hint .pulse{animation:none}}
+</style>
+</head>
+<body>
+  <h1>Реєстрації на Lviv Media Forum</h1>
+
+  <div class="calendar">
+    <div class="nail"></div>
+    <svg class="string" viewBox="0 0 120 40"><path d="M22 40 L60 6 L98 40" fill="none" stroke="#8a7a66" stroke-width="1.5"/></svg>
+    <div class="board">
+      <div class="rings"><span></span><span></span></div>
+      <div class="pad" id="pad">
+        <div class="stub" id="stub"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hint" id="hint"></div>
+  <div class="streak" id="streak" hidden></div>
+  <div class="meta" id="meta"></div>
+
+<script>
+(() => {
+  const TZ = "Europe/Kyiv";
+  const MONTHS = ["січень","лютий","березень","квітень","травень","червень","липень","серпень","вересень","жовтень","листопад","грудень"];
+  const WEEKDAYS = ["неділя","понеділок","вівторок","середа","четвер","п'ятниця","субота"];
+  const LS_TORN = "lmf_calendar_torn", LS_STREAK = "lmf_calendar_streak";
+
+  const pad = document.getElementById("pad");
+  const stub = document.getElementById("stub");
+  const hint = document.getElementById("hint");
+  const streakEl = document.getElementById("streak");
+  const meta = document.getElementById("meta");
+
+  // ---------- date helpers (all in Kyiv time) ----------
+  const isoInKyiv = d => new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+  const shiftIso = (iso, days) => { const d = new Date(iso+"T12:00:00Z"); d.setUTCDate(d.getUTCDate()+days); return d.toISOString().slice(0,10); };
+  const partsOf = iso => { const d = new Date(iso+"T12:00:00Z"); return {y:d.getUTCFullYear(), m:d.getUTCMonth(), day:d.getUTCDate(), wd:d.getUTCDay()}; };
+  const daysBetween = (a,b) => Math.round((new Date(b+"T12:00:00Z") - new Date(a+"T12:00:00Z"))/864e5);
+
+  const fmt = n => n == null ? "—" : n.toLocaleString("uk-UA").replace(/ /g," ");
+  const plural = (n, one, few, many) => { const a=Math.abs(n)%100, b=a%10; if(a>10&&a<20) return many; if(b===1) return one; if(b>=2&&b<=4) return few; return many; };
+
+  // ---------- storage (may be unavailable) ----------
+  const store = {
+    get(k){ try{ return localStorage.getItem(k); }catch{ return null; } },
+    set(k,v){ try{ localStorage.setItem(k,v); }catch{} }
+  };
+
+  // ---------- data ----------
+  let history = [], eventDate = null, updatedAt = null;
+  const snapshotFor = iso => { // exact day, or the latest day before it
+    let found = null;
+    for (const h of history) { if (h.date <= iso) found = h; else break; }
+    return found;
+  };
+
+  function sheetHTML(iso, isTop){
+    const p = partsOf(iso);
+    const snap = snapshotFor(iso);
+    const prev = snapshotFor(shiftIso(iso,-1));
+    const exact = snap && snap.date === iso;
+    let delta = "";
+    if (snap && prev && prev !== snap) {
+      const dt = snap.total - prev.total;
+      const sign = v => (v>0?"+":"") + fmt(v);
+      delta = `<b>${sign(dt)}</b> за добу`;
+      if (snap.foreign != null && prev.foreign != null) {
+        const df = snap.foreign - prev.foreign;
+        delta += ` · <b>${sign(df)}</b> ${plural(df,"іноземчик","іноземчики","іноземчиків")}`;
+      }
+    }
+    let foot = "Lviv Media Forum 2027";
+    if (eventDate) {
+      const left = daysBetween(iso, eventDate);
+      if (left > 0) foot = `до форуму ${left} ${plural(left,"день","дні","днів")}`;
+      else if (left === 0) foot = "сьогодні форум! 🎉";
+    }
+    const weekend = p.wd === 0 || p.wd === 6;
+    return `
+      <div class="sheet ${isTop?"top":""} ${weekend?"weekend":""}" data-date="${iso}">
+        ${isTop ? `<div class="stamp">вчора</div>` : ""}
+        <div class="month">${MONTHS[p.m]}</div>
+        <div class="year">${p.y}</div>
+        <div class="day">${p.day}</div>
+        <div class="weekday">${WEEKDAYS[p.wd]}</div>
+        <div class="rule"></div>
+        <div class="stat-label">Зареєстровано</div>
+        <div class="stat-num" data-count="${snap ? snap.total : ""}">${snap ? fmt(snap.total) : "—"}</div>
+        <div class="stat-foreign">
+          <div class="stat-label">з них іноземчиків</div>
+          <div class="stat-num" data-count="${snap && snap.foreign != null ? snap.foreign : ""}">${snap ? fmt(snap.foreign) : "—"}</div>
+        </div>
+        <div class="delta">${delta || (exact ? "" : "<i>даних за цей день ще немає</i>")}</div>
+        <div class="foot">${foot}</div>
+      </div>`;
+  }
+
+  function countUp(sheet){
+    sheet.querySelectorAll("[data-count]").forEach(el => {
+      const target = Number(el.dataset.count); if (!el.dataset.count || !isFinite(target)) return;
+      const t0 = performance.now(), dur = 900;
+      const step = t => { const k = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-k,3);
+        el.textContent = fmt(Math.round(target*e)); if (k<1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }
+
+  function confetti(){
+    const colors = ["#c8261d","#f1b434","#2f6fb0","#3a9d5d","#231f1a"];
+    for (let i=0;i<70;i++){
+      const c = document.createElement("div"); c.className="confetti";
+      c.style.left = Math.random()*100+"vw";
+      c.style.background = colors[i%colors.length];
+      c.style.animationDuration = 1.8+Math.random()*1.6+"s";
+      c.style.animationDelay = Math.random()*.4+"s";
+      c.style.transform = `rotate(${Math.random()*360}deg)`;
+      document.body.appendChild(c); setTimeout(()=>c.remove(), 4200);
+    }
+  }
+
+  function renderStreak(){
+    const s = Number(store.get(LS_STREAK)||0);
+    if (s >= 2) { streakEl.hidden = false; streakEl.textContent = `🔥 відриваєш ${s} ${plural(s,"день","дні","днів")} поспіль`; }
+    else streakEl.hidden = true;
+  }
+
+  function render(){
+    const today = isoInKyiv(new Date());
+    const yesterday = shiftIso(today,-1);
+    const torn = store.get(LS_TORN);
+
+    pad.querySelectorAll(".sheet").forEach(s=>s.remove());
+    pad.insertAdjacentHTML("beforeend", sheetHTML(today,false));
+
+    if (torn === today) {
+      stub.classList.add("show");
+      hint.textContent = "Листочок на сьогодні вже відірвано. Наступний — завтра 🌙";
+      renderStreak();
+      return;
+    }
+
+    pad.insertAdjacentHTML("beforeend", sheetHTML(yesterday,true));
+    hint.innerHTML = `<span class="pulse">👆</span> Тицни на листочок, щоб відірвати вчорашній день`;
+    renderStreak();
+
+    const top = pad.querySelector(".sheet.top");
+    const tear = () => {
+      top.removeEventListener("click", tear);
+      top.classList.add("tearing");
+      stub.classList.add("show");
+      // streak: +1 if last tear was yesterday, else restart
+      const s = torn === yesterday ? Number(store.get(LS_STREAK)||0)+1 : 1;
+      store.set(LS_STREAK, String(s));
+      store.set(LS_TORN, today);
+      hint.textContent = "";
+      setTimeout(() => {
+        top.remove();
+        const now = pad.querySelector(".sheet");
+        countUp(now);
+        hint.textContent = "Ось і новий день! Наступний листочок — завтра 🌙";
+        renderStreak();
+        const a = snapshotFor(yesterday), b = snapshotFor(today);
+        if (a && b && Math.floor(b.total/100) > Math.floor(a.total/100)) confetti();   // new hundred reached
+      }, 650);
+    };
+    top.addEventListener("click", tear);
+    top.addEventListener("keydown", e => { if (e.key==="Enter"||e.key===" ") { e.preventDefault(); tear(); } });
+    top.tabIndex = 0; top.setAttribute("role","button"); top.setAttribute("aria-label","Відірвати вчорашній листочок");
+  }
+
+  fetch("data.json?t=" + Date.now(), {cache:"no-store"})
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => {
+      history = (d.history||[]).filter(h=>h&&h.date).sort((a,b)=>a.date.localeCompare(b.date));
+      eventDate = d.eventDate || null;
+      updatedAt = d.updatedAt || null;
+      if (updatedAt) {
+        const t = new Intl.DateTimeFormat("uk-UA",{timeZone:TZ,day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}).format(new Date(updatedAt));
+        meta.textContent = `Дані оновлено ${t}`;
+      }
+      render();
+    })
+    .catch(() => {
+      hint.innerHTML = `<div class="error">Не вдалося завантажити дані 😔 Спробуй оновити сторінку трохи згодом.</div>`;
+    });
+
+  // if the page stays open past midnight — refresh the calendar
+  let lastDay = isoInKyiv(new Date());
+  setInterval(() => { const d = isoInKyiv(new Date()); if (d !== lastDay) { location.reload(); } }, 60000);
+})();
+</script>
+</body>
+</html>

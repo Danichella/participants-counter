@@ -1,0 +1,55 @@
+name: Оновити дані реєстрацій
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # щогодини
+  workflow_dispatch:
+    inputs:
+      foreign:
+        description: "Іноземців на сьогодні (з кабінету Aditum). Порожньо = не змінювати"
+        type: string
+        required: false
+      check:
+        description: "Лише перевірити доступ до API (нічого не змінює)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      ADITUM_CLIENT_ID: ${{ secrets.ADITUM_CLIENT_ID }}
+      ADITUM_CLIENT_SECRET: ${{ secrets.ADITUM_CLIENT_SECRET }}
+      ADITUM_EVENT_ID: ${{ vars.ADITUM_EVENT_ID }}
+      ADITUM_COUNT_FIELD: ${{ vars.ADITUM_COUNT_FIELD }}
+      ADITUM_CATEGORIES: ${{ vars.ADITUM_CATEGORIES }}
+      FOREIGN_INPUT: ${{ inputs.foreign }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Перевірка доступу до API
+        if: ${{ inputs.check }}
+        run: node scripts/update-data.mjs --check
+
+      - name: Оновити цифри
+        if: ${{ !inputs.check }}
+        run: node scripts/update-data.mjs "--foreign=${FOREIGN_INPUT}"
+
+      - name: Зберегти зміни
+        if: ${{ !inputs.check }}
+        run: |
+          git config user.name "lmf-bot"
+          git config user.email "lmf-bot@users.noreply.github.com"
+          git add data.json foreigners.json
+          git diff --cached --quiet || git commit -m "Оновлення реєстрацій"
+          git push
