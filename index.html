@@ -128,6 +128,8 @@
   .confetti{position:fixed;top:-10px;width:8px;height:12px;z-index:50;pointer-events:none;animation:fall linear forwards}
   @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 
+  .prophecy{max-width:340px;margin:22px auto 4px;padding:14px 18px;text-align:center;background:#fffaf0;border:1px dashed #c9b48f;border-radius:12px;font-size:15px;line-height:1.45;color:#3a3128;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .prophecy .p-title{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#a08a66;margin-bottom:6px}
   .error{max-width:340px;text-align:center;color:var(--red);font-size:14px}
   @media (prefers-reduced-motion:reduce){.tearing{animation-duration:.01s}.hint .pulse{animation:none}}
 </style>
@@ -146,6 +148,7 @@
     </div>
   </div>
 
+  <div class="prophecy" id="prophecy" hidden></div>
   <div class="hint" id="hint"></div>
   <div class="streak" id="streak" hidden></div>
   <div class="meta" id="meta"></div>
@@ -162,6 +165,24 @@
   const hint = document.getElementById("hint");
   const streakEl = document.getElementById("streak");
   const meta = document.getElementById("meta");
+  const prophecyEl = document.getElementById("prophecy");
+  // Передбачення: випадкове з predictions.json, одне на день для кожного відвідувача (зберігається в localStorage)
+  const LS_PROPHECY = "lmf_prophecy";
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  function prophecyFor(iso, list){
+    let saved = null; try { saved = JSON.parse(store.get(LS_PROPHECY) || "null"); } catch {}
+    if (saved && saved.date === iso && saved.text) return saved.text;
+    if (!list.length) return null;
+    const pool = list.length > 1 && saved ? list.filter(t => t !== saved.text) : list; // не повторювати вчорашнє
+    const text = pool[Math.floor(Math.random() * pool.length)];
+    store.set(LS_PROPHECY, JSON.stringify({date: iso, text}));
+    return text;
+  }
+  function showProphecy(text){
+    if (!text) { prophecyEl.hidden = true; return; }
+    prophecyEl.hidden = false;
+    prophecyEl.innerHTML = `<span class="p-title">🔮 Передбачення на сьогодні</span>${esc(text)}`;
+  }
 
   // ---------- date helpers (all in Kyiv time) ----------
   const isoInKyiv = d => new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
@@ -300,8 +321,13 @@
     top.tabIndex = 0; top.setAttribute("role","button"); top.setAttribute("aria-label","Відірвати вчорашній листочок");
   }
 
+  const loadPredictions = fetch("predictions.json?t=" + Date.now(), {cache:"no-store"})
+    .then(r => r.ok ? r.json() : []).catch(() => [])
+    .then(list => showProphecy(prophecyFor(isoInKyiv(new Date()), Array.isArray(list) ? list.filter(Boolean) : [])));
+
   fetch("data.json?t=" + Date.now(), {cache:"no-store"})
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => loadPredictions.then(() => d))
     .then(d => {
       history = (d.history||[]).filter(h=>h&&h.date).sort((a,b)=>a.date.localeCompare(b.date));
       eventDate = d.eventDate || null;
