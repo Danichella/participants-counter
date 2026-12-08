@@ -8,7 +8,7 @@
 // Змінні (Settings → Secrets and variables → Actions → Variables), необов'язкові:
 //   ADITUM_EVENT_ID       — id події (за замовчуванням LMF 2027)
 //   ADITUM_COUNT_FIELD    — яке число вважати "зареєстровано": used | registered | confirmed (за замовч. used)
-//   ADITUM_CATEGORIES     — коди категорій через кому (за замовч. "participant,guest,military");
+//   ADITUM_CATEGORIES     — коди категорій через кому (за замовч. "participant,guest");
 //                           "all" = вся подія
 //
 //   ADITUM_EXCLUDE        — скільки тестових заявок відняти від підсумку (за замовч. 1:
@@ -24,7 +24,7 @@ const env = (k, d = "") => (process.env[k] || "").trim() || d;
 const API = "https://app.aditum.id";
 const EVENT_ID = env("ADITUM_EVENT_ID", "01a1df8c-83bd-726c-8df0-37ca7565ec9a");
 const FIELD = env("ADITUM_COUNT_FIELD", "used");
-const CATEGORIES = env("ADITUM_CATEGORIES", "participant,guest,military").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+const CATEGORIES = env("ADITUM_CATEGORIES", "participant,guest").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
 const EXCLUDE = Number(env("ADITUM_EXCLUDE", "1")) || 0;
 const DATA_FILE = new URL("../data.json", import.meta.url);
 const FOREIGN_FILE = new URL("../foreigners.json", import.meta.url);
