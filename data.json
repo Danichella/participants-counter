@@ -1,9 +1,14 @@
 {
-  "updatedAt": "2026-12-08T21:04:33.504Z",
+  "updatedAt": "2026-12-09T01:51:46.578Z",
   "eventDate": "2027-05-13",
   "history": [
     {
       "date": "2026-12-08",
+      "total": 41,
+      "foreign": 19
+    },
+    {
+      "date": "2026-12-09",
       "total": 41,
       "foreign": 19
     }
