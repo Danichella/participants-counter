@@ -15,7 +15,7 @@ function sheet_() {
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
-    sh.appendRow(['Час', 'Імʼя', 'Email', 'Звʼязок з LMF', 'Побажання', 'Зручні слоти']);
+    sh.appendRow(['Час', 'Імʼя', 'Email', 'Роль у команді', 'Побажання', 'Зручні слоти']);
     sh.setFrozenRows(1);
   }
   return sh;
