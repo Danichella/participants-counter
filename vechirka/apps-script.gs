@@ -61,14 +61,14 @@ function sendInvite_(name, email) {
   <div style="background:#fff3d1;padding:32px 16px;font-family:Arial,sans-serif;color:#2a1d0c">
    <div style="max-width:560px;margin:0 auto;background:#fffaf0;border-radius:20px;padding:28px;border:1px solid #f0dcae">
     <p style="font-size:28px;margin:0 0 4px">🌼 🐝 💛</p>
-    <h1 style="font-size:24px;margin:0 0 16px">Дякуємо, ${esc(first)}!</h1>
-    <p style="font-size:16px;line-height:1.55">Твоя втома не слабкість. Це слід від зусилля розуміти світ і не відвертатися від нього. Цинізм був би простішим, але ти обираєш будувати.</p>
-    <p style="font-size:16px;line-height:1.55"><b>Тож давай разом перетворювати твою втому на зусилля, яке допоможе іншим теж боротися зі своєю.</b></p>
+    <h1 style="font-size:24px;margin:0 0 16px">${esc(first)}, класно, що ми збираємося разом!</h1>
+    <p style="font-size:16px;line-height:1.55">Пропоную перетворювати нашу втому на колективну спроможність будувати. У нашому випадку будувати найкращу міждисциплінарну конференцію LMF 2027.</p>
     <h2 style="font-size:19px;margin:24px 0 10px">Запрошуємо тебе на вступну вечірку команди LMF 2027</h2>
     <p style="font-size:16px;line-height:1.55;margin:0 0 6px">🌞 <b>Фокусна тема і хто чим займається.</b> Розкажемо про тему LMF 2027 і познайомимо з ролями в команді.</p>
     <p style="font-size:16px;line-height:1.55;margin:0 0 6px">🔺 <b>Як ми працюємо разом.</b> Дизайн-підхід, спільні правила і з чим до кого звертатися.</p>
     <p style="font-size:16px;line-height:1.55;margin:0 0 16px">💗 <b>Неформальна частина.</b> Розмови, конкурси і час просто побути разом.</p>
-    <p style="background:#ffe08a;border-radius:14px;padding:14px 16px;font-size:16px;margin:0">Дату й час надішлемо на цю адресу, щойно всі проголосують. Ми оберемо момент, коли зможе більшість.</p>
+    <p style="background:#ffe08a;border-radius:14px;padding:14px 16px;font-size:16px;margin:0">Дату, час і всі подальші інструкції ми надішлемо на цю адресу, щойно всі проголосують.</p>
+    <p style="font-size:16px;line-height:1.55;margin:16px 0 0">Якщо в тебе є ідея або ти хочеш долучитися до організації, просто відповідай на цей лист. Я буду дуже-дуже рада тебе бачити, навіть якщо час, який ти можеш на це виділити, обмежений.</p>
     <p style="font-size:14px;color:#7a6648;margin:20px 0 0">Змінилися плани? Просто пройди <a href="${SITE_URL}" style="color:#b07d00">сторінку</a> ще раз з тим самим email.</p>
    </div>
   </div>`;
@@ -77,7 +77,7 @@ function sendInvite_(name, email) {
     subject: 'LMF 2027: запрошення на вступну вечірку команди 🐝',
     htmlBody: html,
     name: 'Команда LMF 2027',
-    body: `Дякуємо, ${first}! Запрошуємо тебе на вступну вечірку команди LMF 2027. Дату й час надішлемо на цю адресу, щойно всі проголосують.`,
+    body: `${first}, класно, що ми збираємося разом! Запрошуємо тебе на вступну вечірку команди LMF 2027. Дату, час і всі подальші інструкції надішлемо на цю адресу, щойно всі проголосують.`,
   });
 }
 
