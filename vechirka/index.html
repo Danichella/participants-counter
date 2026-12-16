@@ -218,14 +218,14 @@ steps.forEach((s,i)=>{
 
 /* ---------- date grid ---------- */
 const TIMES = ['15:00','16:00','17:00'];
-const DAYS = ['2027-01-12','2027-01-13','2027-01-14','2027-01-15','2027-01-16','2027-01-18','2027-01-19','2027-01-20','2027-01-21','2027-01-22','2027-01-23'];
+const DAYS = ['2027-01-12','2027-01-13','2027-01-14','2027-01-15','2027-01-18','2027-01-19','2027-01-20','2027-01-21','2027-01-22'];
 const WD = ['неділя','понеділок','вівторок','середа','четвер','пʼятниця','субота'];
 const dt = d => { const [y,m,dd] = d.split('-').map(Number); return new Date(y, m-1, dd); };
 let html = '';
 let lastWeek = -1;
 DAYS.forEach(d => {
   const x = dt(d), wk = x.getDate() < 18 ? 0 : 1;
-  if (wk !== lastWeek) { html += `<div class="wk">${wk ? '18–23 січня' : '12–16 січня'}</div>`; lastWeek = wk; }
+  if (wk !== lastWeek) { html += `<div class="wk">${wk ? '18–22 січня' : '12–15 січня'}</div>`; lastWeek = wk; }
   html += `<button type="button" class="d" data-day="${d}">${x.getDate()} січня<small>${WD[x.getDay()]}</small></button>` +
     TIMES.map(t => `<button type="button" class="c" aria-pressed="false" data-slot="${d} ${t}" aria-label="${x.getDate()} січня, ${t}">з ${t}</button>`).join('');
 });
