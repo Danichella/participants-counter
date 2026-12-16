@@ -156,7 +156,7 @@ input:focus,textarea:focus{border-color:var(--acc);outline:none}
         <div class="small">Обирай годину, з якої ти вільний(-а) щонайменше на 2 години. Натиснувши на дату, обереш увесь день.</div>
         <div class="grid" id="grid"></div>
       </div>
-      <div class="field"><label class="f" for="wish">Чого б тобі хотілося від вечірки? <span class="small">необовʼязково</span></label><textarea id="wish" placeholder="Конкурс, тема для розмови, людина, з якою хочеш познайомитися"></textarea></div>
+      <div class="field"><label class="f" for="wish">Чого б тобі хотілося від вечірки? <span class="small">необовʼязково</span></label><textarea id="wish" placeholder="Гра, тема для розмови, людина, з якою хочеш познайомитися"></textarea></div>
       <button class="btn yes send" type="submit" id="send">Перетворити втому на зусилля</button>
       <p class="err" id="err" role="alert"></p>
     </form>
@@ -271,9 +271,9 @@ function hearts(k){
 /* ---------- final plan ---------- */
 const ico = (p) => `<svg viewBox="0 0 36 36">${p}</svg>`;
 const PLAN = [
-  [ico('<circle cx="18" cy="18" r="16" fill="#f5b301"/><circle cx="18" cy="18" r="7" fill="#fff3d1"/>'), 'Фокусна тема і хто чим займається', 'Почнемо з офіційнішої частини: розкажемо про тему LMF 2027 і познайомимо з ролями в команді, інтерактивно.'],
+  [ico('<circle cx="18" cy="18" r="16" fill="#f5b301"/><circle cx="18" cy="18" r="7" fill="#fff3d1"/>'), 'Фокусна тема і хто чим займається', 'Почнемо з офіційнішої частини: розкажемо про тему LMF 2027 і познайомимо з ролями в команді та дизайн-апроучем.'],
   [ico('<path d="M6 30 L18 6 L30 30Z" fill="#ff6f91"/><circle cx="18" cy="22" r="4" fill="#fff3d1"/>'), 'Як ми працюємо разом', 'Дизайн-підхід, спільні правила роботи і з чим до кого звертатися.'],
-  [ico('<path d="M18 31s-11-6.5-13.6-13C2.5 13 5.6 7 10.6 7c3 0 5.2 1.7 7.4 4.3C20.2 8.7 22.4 7 25.4 7c5 0 8.1 6 6.2 11C29 24.5 18 31 18 31z" fill="#ff6f91"/>'), 'Неформальна частина', 'Розмови, конкурси і час просто побути разом.'],
+  [ico('<path d="M18 31s-11-6.5-13.6-13C2.5 13 5.6 7 10.6 7c3 0 5.2 1.7 7.4 4.3C20.2 8.7 22.4 7 25.4 7c5 0 8.1 6 6.2 11C29 24.5 18 31 18 31z" fill="#ff6f91"/>'), 'Неформальна частина', 'Розмови, ігри і час просто побути разом.'],
 ];
 $('#plan').innerHTML = PLAN.map(([i,t,d]) => `<li>${i}<div><b>${t}</b>${d}</div></li>`).join('');
 
