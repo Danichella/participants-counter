@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LMF 2027 · Хто коли може</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3d1;--ink:#2a1d0c;--mute:#7a6648;--card:#fffaf0;--line:#f0dcae;--acc:#f5b301;--pink:#ff6f91}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:0 auto;padding:28px 16px 80px}
+h1{font:700 clamp(28px,5vw,44px)/1.08 Unbounded,sans-serif;margin:0 0 8px}
+h2{font:700 20px/1.2 Unbounded,sans-serif;margin:36px 0 12px}
+.mute{color:var(--mute)}
+.key{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.key input{flex:1 1 200px;min-height:48px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff}
+button{min-height:48px;padding:0 22px;border-radius:99px;border:0;background:var(--acc);font:inherit;font-weight:700;cursor:pointer}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:22px 0}
+.stats b{display:block;font:700 40px/1 Unbounded,sans-serif}
+.top{display:grid;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.row .t{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.bar{height:10px;border-radius:5px;background:var(--line);margin:8px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.row:first-child .bar i{background:var(--pink)}
+.row .who{font-size:14px;color:var(--mute)}
+.heat{overflow-x:auto}
+table{border-collapse:separate;border-spacing:4px}
+th{font-size:13px;color:var(--mute);font-weight:700;text-align:left;padding:2px 6px}
+td{text-align:center;font-weight:700;border-radius:10px;padding:10px 4px;min-width:44px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.p b{font-size:16px}
+.err{color:#c0284d;font-weight:600}
+.demo{background:#ffe08a;border-radius:12px;padding:8px 12px;font-size:14px;display:inline-block}
+</style>
+</head>
+<body>
+<main>
+  <h1>Хто коли може</h1>
+  <p class="mute">Відповіді на запрошення на вступну вечірку команди LMF 2027. Якщо людина заповнила форму кілька разів, рахуємо останню відповідь.</p>
+  <form class="key" id="kf"><input id="key" type="text" placeholder="Ключ доступу" autocomplete="off"><button>Показати</button></form>
+  <p class="err" id="err"></p>
+  <div id="out"></div>
+</main>
+<script src="config.js"></script>
+<script>
+{
+const API = (window.LMF_API||"").trim();
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WD = ['нд','пн','вт','ср','чт','пт','сб'];
+const label = d => { const [y,m,dd] = d.split('-').map(Number); const x = new Date(y,m-1,dd); return `${dd} січня, ${WD[x.getDay()]}`; };
+
+function render(people, demo){
+  const count = {}, names = {};
+  people.forEach(p => p.slots.forEach(s => { count[s] = (count[s]||0)+1; (names[s] = names[s]||[]).push(p.name); }));
+  const slots = Object.keys(count).sort((a,b) => count[b]-count[a] || a.localeCompare(b));
+  const n = people.length, max = Math.max(1, ...Object.values(count));
+  const days = [...new Set(Object.keys(count).map(s => s.split(' ')[0]))].sort();
+  const times = [...new Set(Object.keys(count).map(s => s.split(' ')[1]))].sort();
+  const best = slots[0];
+  let h = demo ? '<p class="demo">Приклад із вигаданими відповідями: сайт ще не підключено до таблиці.</p>' : '';
+  h += `<div class="stats"><div><b>${n}</b>відповідей</div>${best ? `<div><b>${count[best]} з ${n}</b>можуть у найкращий слот: ${esc(label(best.split(' ')[0]))}, ${esc(best.split(' ')[1])}</div>` : ''}</div>`;
+  h += '<h2>Найкращі варіанти</h2><div class="top">' + slots.slice(0,6).map(s => {
+    const [d,t] = s.split(' ');
+    const missing = people.filter(p => !p.slots.includes(s)).map(p => p.name);
+    return `<div class="row"><div class="t"><span>${esc(label(d))}, ${esc(t)}</span><span>${count[s]} з ${n}</span></div><div class="bar"><i style="width:${count[s]/n*100}%"></i></div><div class="who">Можуть: ${names[s].map(esc).join(', ')}${missing.length ? `<br>Не можуть: ${missing.map(esc).join(', ')}` : ''}</div></div>`;
+  }).join('') + '</div>';
+  h += '<h2>Уся картина</h2><div class="heat"><table><tr><th></th>' + times.map(t => `<th>${esc(t)}</th>`).join('') + '</tr>' +
+    days.map(d => `<tr><th>${esc(label(d))}</th>` + times.map(t => { const c = count[d+' '+t]||0, a = c/max; return `<td style="background:rgba(245,179,1,${(0.08+a*0.92).toFixed(2)})" title="${esc((names[d+' '+t]||[]).join(', '))}">${c||''}</td>`; }).join('') + '</tr>').join('') + '</table></div>';
+  h += '<h2>Хто відповів</h2><div class="people">' + people.map(p => `<div class="p"><b>${esc(p.name)}</b>${p.role ? `<div class="mute">${esc(p.role)}</div>` : ''}${p.wish ? `<div>«${esc(p.wish)}»</div>` : ''}<div class="mute">${p.slots.length} зручних слотів</div></div>`).join('') + '</div>';
+  $('#out').innerHTML = h;
+}
+
+async function load(key){
+  $('#err').textContent = '';
+  if (!API) {
+    const S = ['2027-01-14 15:00','2027-01-14 16:00','2027-01-15 15:00','2027-01-20 16:00','2027-01-21 17:00'];
+    render([['Оксана',[0,1,3]],['Тарас',[0,1,2]],['Ірина',[1,3,4]],['Марко',[1,2]],['Соломія',[0,1,4]]].map(([name,ix]) => ({name, role:'', wish:'', slots: ix.map(i=>S[i])})), true);
+    return;
+  }
+  try {
+    const r = await fetch(API + '?key=' + encodeURIComponent(key));
+    const j = await r.json();
+    if (!j.ok) { $('#err').textContent = j.error === 'wrong key' ? 'Невірний ключ.' : 'Помилка: ' + j.error; return; }
+    try { localStorage.setItem('lmf-key', key); } catch(_) {}
+    render(j.people.filter(p => p.slots.length), false);
+  } catch (e) { $('#err').textContent = 'Не вдалося завантажити відповіді. Спробуй оновити сторінку.'; }
+}
+let saved = ''; try { saved = localStorage.getItem('lmf-key') || ''; } catch(_) {}
+$('#key').value = saved;
+$('#kf').addEventListener('submit', e => { e.preventDefault(); load($('#key').value.trim()); });
+if (saved || !API) load(saved);
+}
+</script>
+</body>
+</html>

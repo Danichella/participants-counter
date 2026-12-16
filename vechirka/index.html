@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMF 2027 · Вступна вечірка команди</title>
+<meta name="description" content="Кілька чесних питань, вибір зручних дат і запрошення на вступну вечірку команди LMF 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1220;--ink:#eceaf4;--mute:#9a98ad;--card:#181c2e;--line:#2b3048;
+  --acc:#f5b301;--acc-ink:#1a1400;--pink:#ff6f91;--leaf:#3c9a5f;
+  --t:1.4s cubic-bezier(.6,.05,.2,1);
+}
+body.bloom{
+  --bg:#fff3d1;--ink:#2a1d0c;--mute:#7a6648;--card:#fffaf0;--line:#f0dcae;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{
+  background:var(--bg);color:var(--ink);
+  font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;
+  transition:background var(--t),color var(--t);
+  min-height:100vh;min-height:100dvh;
+}
+h1,h2{font-family:Unbounded,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(30px,6vw,50px)}
+h2{font-size:clamp(24px,4.4vw,36px)}
+p{margin:0 0 1em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+/* night sky */
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;transition:opacity var(--t)}
+.sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;animation:tw 4s infinite alternate}
+@keyframes tw{to{opacity:.1}}
+body.bloom .sky{opacity:0}
+.sun{position:fixed;width:60vmax;height:60vmax;border-radius:50%;right:-20vmax;top:-25vmax;z-index:0;pointer-events:none;
+  background:radial-gradient(circle,#ffd65c 0,#ffe7a1 35%,transparent 68%);opacity:0;transform:scale(.4);transition:opacity var(--t),transform 2.4s ease}
+body.bloom .sun{opacity:.9;transform:none}
+
+/* garden */
+.garden{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.garden .fl{position:absolute;bottom:-6px;transform-origin:bottom center;transform:scaleY(0);transition:transform 1.2s cubic-bezier(.3,1.4,.5,1)}
+body.bloom .garden .fl{transform:scaleY(1)}
+.garden .bee{position:absolute;width:44px;opacity:0;transition:opacity 1s}
+body.bloom .garden .bee{opacity:1}
+.bee.b1{animation:fly1 14s linear infinite}
+.bee.b2{animation:fly2 18s linear infinite}
+.bee.b3{animation:fly3 11s linear infinite}
+@keyframes fly1{0%{left:-8%;top:30%}25%{top:18%}50%{top:36%}75%{top:22%}100%{left:108%;top:30%}}
+@keyframes fly2{0%{left:108%;top:55%;transform:scaleX(-1)}30%{top:45%}60%{top:62%}100%{left:-8%;top:50%;transform:scaleX(-1)}}
+@keyframes fly3{0%{left:20%;top:80%}25%{left:35%;top:68%}50%{left:55%;top:76%}75%{left:70%;top:66%}100%{left:20%;top:80%}}
+.bee svg{animation:buzz .25s infinite alternate}
+@keyframes buzz{to{transform:translateY(-3px)}}
+.heart{position:fixed;bottom:-40px;z-index:0;pointer-events:none;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+
+/* layout */
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:clamp(20px,5vw,48px) 18px 140px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--mute);margin-bottom:clamp(28px,8vh,80px);font-size:15px}
+.brand b{font-family:Unbounded,sans-serif;color:var(--acc);font-size:17px}
+.step{display:none;animation:in .7s ease both}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.dots{display:flex;gap:6px;margin-bottom:22px}
+.dots span{width:28px;height:4px;border-radius:2px;background:var(--line)}
+.dots span.d{background:var(--acc)}
+.lead{font-size:clamp(18px,2.4vw,20px);color:var(--mute);max-width:36em}
+.qwrap{position:relative;min-height:150px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;border:0;cursor:pointer;font-weight:700;font-size:18px;transition:transform .2s,background .3s}
+.yes{background:var(--acc);color:var(--acc-ink)}
+.yes:hover{transform:scale(1.05)}
+.no{background:transparent;color:var(--mute);border:2px solid var(--line);margin-left:12px;position:relative;transition:left .35s,top .35s,transform .3s,opacity .3s}
+.no.shy{position:absolute}
+.hint{min-height:1.6em;margin-top:18px;color:var(--pink);font-weight:600;transition:opacity .3s}
+
+/* form */
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,30px);margin-top:22px;transition:background var(--t),border-color var(--t)}
+label.f{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.field{margin-bottom:18px}
+input[type=text],input[type=email],textarea{width:100%;min-height:50px;font-size:16px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:transparent}
+textarea{min-height:80px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--acc);outline:none}
+.small{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(78px,auto) repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.grid .h{font-size:13px;color:var(--mute);text-align:center;align-self:end;font-weight:700}
+.grid .d{font-size:14px;line-height:1.15;font-weight:700;background:none;border:0;text-align:left;cursor:pointer;padding:4px 0;min-height:44px}
+.grid .d small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.grid .c{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:14px;font-weight:700;color:var(--mute);transition:background .15s,color .15s,border-color .15s}
+.grid .c[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.grid .wk{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:8px;font-weight:700}
+.err{color:var(--pink);font-weight:600;min-height:1.4em;margin:8px 0 0}
+.send{width:100%;margin-top:10px}
+.send[disabled]{opacity:.6;cursor:wait}
+.demo{position:fixed;left:50%;top:10px;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;transform:translateX(-50%);z-index:5;background:#333a;color:#fff;font-size:13px;padding:6px 14px;border-radius:99px;backdrop-filter:blur(4px)}
+
+/* final */
+.final h1{color:var(--ink)}
+.plan{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px}
+.plan li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.plan li svg{width:36px;height:36px}
+.plan b{display:block}
+.note{background:#ffe08a;color:#3a2a00;border-radius:18px;padding:16px 18px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div>
+<div class="sun"></div>
+<div class="garden" id="garden"></div>
+
+<main>
+  <div class="brand"><b>LMF 2027</b> · вступна вечірка команди</div>
+
+  <section class="step on" data-q="0">
+    <div class="dots"></div>
+    <h1>Привіт. Чи відчуваєш ти втому від зовнішнього світу?</h1>
+    <p class="lead">Новини, тривоги, рішення, які треба ухвалювати швидше, ніж встигаєш подумати.</p>
+    <div class="qwrap"><button class="btn yes">Так</button><button class="btn no">Ні</button><div class="hint"></div></div>
+  </section>
+
+  <section class="step" data-q="1">
+    <div class="dots"></div>
+    <h1>Чи буває, що виснажує не швидкість, а зусилля все це зрозуміти?</h1>
+    <p class="lead">Розібратися, вирішити, втримати в голові. Світ вимагає від нас дедалі більше роботи, щоб просто бачити його ясно.</p>
+    <div class="qwrap"><button class="btn yes">Так</button><button class="btn no">Ні</button><div class="hint"></div></div>
+  </section>
+
+  <section class="step" data-q="2">
+    <div class="dots"></div>
+    <h1>Хотілося хоч раз махнути рукою: «та нічого вже не зміниться»?</h1>
+    <p class="lead">Цинізм здається легким виходом. Він майже нічого не коштує, тому й нічого не дає.</p>
+    <div class="qwrap"><button class="btn yes">Так</button><button class="btn no">Ні</button><div class="hint"></div></div>
+  </section>
+
+  <section class="step" data-q="3">
+    <div class="dots"></div>
+    <h1>І попри все це ти продовжуєш будувати?</h1>
+    <p class="lead">Тексти, редакції, команди, проєкти, звʼязки між людьми. Позиція того, хто будує, складніша. Але саме вона щось змінює.</p>
+    <div class="qwrap"><button class="btn yes">Так</button><button class="btn no">Ні</button><div class="hint"></div></div>
+  </section>
+
+  <section class="step" id="form-step">
+    <h2>Тоді ти з нами.</h2>
+    <p class="lead">У середині січня збираємо команду LMF на вступну вечірку, десь на 2–4 години. Познач усі дні й години початку, коли тобі зручно. Ми оберемо момент, коли зможе більшість.</p>
+    <form class="card" id="form" novalidate>
+      <div class="field"><label class="f" for="name">Імʼя та прізвище</label><input type="text" id="name" autocomplete="name" required></div>
+      <div class="field"><label class="f" for="email">Email</label><input type="email" id="email" autocomplete="email" inputmode="email" required>
+        <div class="small">Сюди прийде запрошення, а згодом і точна дата.</div></div>
+      <div class="field"><label class="f" for="role">Твоя роль у команді LMF 2027 <span class="small">необовʼязково</span></label><input type="text" id="role" placeholder="Наприклад: програма, партнерства, комунікації, волонтерство"></div>
+      <div class="field">
+        <label class="f">Коли тобі зручно почати?</label>
+        <div class="small">Обирай годину, з якої ти вільний(-а) щонайменше на 2 години. Натиснувши на дату, обереш увесь день.</div>
+        <div class="grid" id="grid"></div>
+      </div>
+      <div class="field"><label class="f" for="wish">Чого б тобі хотілося від вечірки? <span class="small">необовʼязково</span></label><textarea id="wish" placeholder="Гра, тема для розмови, людина, з якою хочеш познайомитися"></textarea></div>
+      <button class="btn yes send" type="submit" id="send">Перетворити втому на зусилля</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="step final" id="final">
+    <h1 id="thanks">Класно, що ми збираємося разом.</h1>
+    <p class="lead" style="color:var(--ink)">Пропоную перетворювати нашу втому на колективну спроможність будувати. У нашому випадку будувати найкращу міждисциплінарну конференцію LMF 2027.</p>
+
+    <h2 style="margin-top:28px">Запрошуємо тебе на вступну вечірку команди LMF 2027</h2>
+    <ul class="plan" id="plan"></ul>
+    <p class="note" id="when">Дату, час і всі подальші інструкції ми надішлемо на твій email, щойно всі проголосують.</p>
+    <p class="lead" style="color:var(--ink);margin-top:22px">Якщо в тебе є ідея або ти хочеш долучитися до організації, пиши мені у відповідь на лист-запрошення. Я буду дуже-дуже рада тебе бачити, навіть якщо час, який ти можеш на це виділити, обмежений.</p>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script>
+{
+const API = (window.LMF_API||"").trim();
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- stars ---------- */
+$('#sky').innerHTML = Array.from({length:70},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*4).toFixed(1)}s"></i>`).join('');
+
+/* ---------- questions ---------- */
+const steps = [...document.querySelectorAll('[data-q]')];
+const hints = [
+  'Будьмо чесні з собою.',
+  'Тут можна натиснути тільки «Так».',
+  'Ми знаємо, ми теж втомилися.',
+];
+steps.forEach((s,i)=>{
+  s.querySelector('.dots').innerHTML = steps.map((_,j)=>`<span class="${j<=i?'d':''}"></span>`).join('');
+  const no = s.querySelector('.no'), hint = s.querySelector('.hint'), wrap = s.querySelector('.qwrap');
+  let tries = 0;
+  const dodge = () => {
+    const hs = i===3 ? ['А ось і ні. Ти тут, отже, будуєш.','Ти ж уже читаєш це запрошення.','Будуєш, будуєш.'] : hints;
+    hint.textContent = hs[Math.min(tries, hs.length-1)];
+    tries++;
+    no.classList.add('shy');
+    const w = wrap.clientWidth - no.offsetWidth, h = 90;
+    no.style.left = Math.max(0, Math.random()*w)+'px';
+    no.style.top = (60 + Math.random()*h)+'px';
+    no.style.transform = `scale(${Math.max(.4, 1 - tries*.18)})`;
+    if (tries >= 4) { no.style.opacity = 0; no.style.pointerEvents = 'none'; }
+  };
+  no.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') dodge(); });
+  no.addEventListener('click', e => { e.preventDefault(); dodge(); });
+  s.querySelector('.yes').addEventListener('click', () => {
+    s.classList.remove('on');
+    const next = steps[i+1] || $('#form-step');
+    next.classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+    if (!steps[i+1]) setTimeout(()=>$('#name').focus({preventScroll:true}), 400);
+  });
+});
+
+/* ---------- date grid ---------- */
+const TIMES = ['15:00','16:00','17:00'];
+const DAYS = ['2027-01-12','2027-01-13','2027-01-14','2027-01-15','2027-01-16','2027-01-18','2027-01-19','2027-01-20','2027-01-21','2027-01-22','2027-01-23'];
+const WD = ['неділя','понеділок','вівторок','середа','четвер','пʼятниця','субота'];
+const dt = d => { const [y,m,dd] = d.split('-').map(Number); return new Date(y, m-1, dd); };
+let html = '';
+let lastWeek = -1;
+DAYS.forEach(d => {
+  const x = dt(d), wk = x.getDate() < 18 ? 0 : 1;
+  if (wk !== lastWeek) { html += `<div class="wk">${wk ? '18–23 січня' : '12–16 січня'}</div>`; lastWeek = wk; }
+  html += `<button type="button" class="d" data-day="${d}">${x.getDate()} січня<small>${WD[x.getDay()]}</small></button>` +
+    TIMES.map(t => `<button type="button" class="c" aria-pressed="false" data-slot="${d} ${t}" aria-label="${x.getDate()} січня, ${t}">з ${t}</button>`).join('');
+});
+$('#grid').innerHTML = html;
+$('#grid').addEventListener('click', e => {
+  const c = e.target.closest('.c'), d = e.target.closest('.d');
+  if (c) c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true');
+  if (d) {
+    const cells = [...document.querySelectorAll(`.c[data-slot^="${d.dataset.day}"]`)];
+    const all = cells.every(x => x.getAttribute('aria-pressed') === 'true');
+    cells.forEach(x => x.setAttribute('aria-pressed', !all));
+  }
+});
+
+/* ---------- garden ---------- */
+const flower = (c1, c2, h) => `<svg width="70" height="${h}" viewBox="0 0 70 ${h}"><path d="M35 ${h} C33 ${h*0.6} 38 ${h*0.4} 35 40" stroke="#3c9a5f" stroke-width="4" fill="none"/><ellipse cx="22" cy="${h*0.7}" rx="12" ry="5" fill="#4fb16f" transform="rotate(-30 22 ${h*0.7})"/><ellipse cx="48" cy="${h*0.58}" rx="12" ry="5" fill="#4fb16f" transform="rotate(30 48 ${h*0.58})"/>${[0,60,120,180,240,300].map(a=>`<ellipse cx="35" cy="22" rx="9" ry="16" fill="${c1}" transform="rotate(${a} 35 36)"/>`).join('')}<circle cx="35" cy="36" r="9" fill="${c2}"/></svg>`;
+const beeSvg = `<svg viewBox="0 0 60 44" width="44"><ellipse cx="24" cy="10" rx="11" ry="8" fill="#fff" opacity=".85"/><ellipse cx="36" cy="10" rx="10" ry="7" fill="#fff" opacity=".7"/><ellipse cx="30" cy="27" rx="18" ry="13" fill="#f5b301"/><path d="M24 15v24M33 14v26" stroke="#2a1d0c" stroke-width="5"/><circle cx="46" cy="25" r="7" fill="#2a1d0c"/><circle cx="48" cy="23" r="1.6" fill="#fff"/><path d="M12 27l-6 0" stroke="#2a1d0c" stroke-width="3"/></svg>`;
+const COLS = [['#ff6f91','#f5b301'],['#ffffff','#f5b301'],['#ffb3c7','#ff6f91'],['#9b7bff','#ffd65c'],['#ff9f43','#7a3b00']];
+function buildGarden(){
+  const n = Math.max(6, Math.round(innerWidth/90));
+  let g = '';
+  for (let i=0;i<n;i++){
+    const [a,b] = COLS[i%COLS.length], h = 110 + Math.round(Math.random()*120);
+    g += `<div class="fl" style="left:${(i/n)*100 + Math.random()*4 - 2}%;transition-delay:${(.3+Math.random()*1.2).toFixed(2)}s">${flower(a,b,h)}</div>`;
+  }
+  g += `<div class="bee b1">${beeSvg}</div><div class="bee b2">${beeSvg}</div><div class="bee b3">${beeSvg}</div>`;
+  $('#garden').innerHTML = g;
+}
+buildGarden();
+function hearts(k){
+  for (let i=0;i<k;i++) setTimeout(()=>{
+    const h = document.createElement('div');
+    h.className = 'heart';
+    const s = 18 + Math.random()*26;
+    h.style.left = Math.random()*100+'vw';
+    h.style.animationDuration = (5+Math.random()*5)+'s';
+    h.innerHTML = `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path fill="${['#ff6f91','#ff3d68','#ffb3c7','#f5b301'][i%4]}" d="M12 21s-7.5-4.6-9.6-9.2C.8 8.3 3 4.5 6.6 4.5c2.1 0 3.7 1.2 5.4 3.1 1.7-1.9 3.3-3.1 5.4-3.1 3.6 0 5.8 3.8 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>`;
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(), 11000);
+  }, i*260);
+}
+
+/* ---------- final plan ---------- */
+const ico = (p) => `<svg viewBox="0 0 36 36">${p}</svg>`;
+const PLAN = [
+  [ico('<circle cx="18" cy="18" r="16" fill="#f5b301"/><circle cx="18" cy="18" r="7" fill="#fff3d1"/>'), 'Фокусна тема і хто чим займається', 'Почнемо з офіційнішої частини: розкажемо про тему LMF 2027 і познайомимо з ролями в команді та design approach.'],
+  [ico('<path d="M6 30 L18 6 L30 30Z" fill="#ff6f91"/><circle cx="18" cy="22" r="4" fill="#fff3d1"/>'), 'Як ми працюємо разом', 'Design approach, спільні правила роботи і з чим до кого звертатися.'],
+  [ico('<path d="M18 31s-11-6.5-13.6-13C2.5 13 5.6 7 10.6 7c3 0 5.2 1.7 7.4 4.3C20.2 8.7 22.4 7 25.4 7c5 0 8.1 6 6.2 11C29 24.5 18 31 18 31z" fill="#ff6f91"/>'), 'Неформальна частина', 'Розмови, ігри і час просто побути разом.'],
+];
+$('#plan').innerHTML = PLAN.map(([i,t,d]) => `<li>${i}<div><b>${t}</b>${d}</div></li>`).join('');
+
+/* ---------- submit ---------- */
+if (!API) { const b = document.createElement('div'); b.className='demo'; b.textContent='Демо: відповіді поки не зберігаються'; document.body.appendChild(b); }
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('#err'); err.textContent = '';
+  const name = $('#name').value.trim(), email = $('#email').value.trim();
+  const slots = [...document.querySelectorAll('.c[aria-pressed=true]')].map(c => c.dataset.slot);
+  if (!name) { err.textContent = 'Напиши, будь ласка, своє імʼя.'; $('#name').focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Перевір, будь ласка, email.'; $('#email').focus(); return; }
+  if (!slots.length) { err.textContent = 'Познач хоча б один зручний час.'; return; }
+  const payload = { name, email, role: $('#role').value.trim(), wish: $('#wish').value.trim(), slots };
+  const btn = $('#send'); btn.disabled = true; btn.textContent = 'Надсилаємо…';
+  try {
+    if (API) {
+      await fetch(API, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
+    } else {
+      await new Promise(r => setTimeout(r, 600));
+    }
+  } catch (x) {
+    btn.disabled = false; btn.textContent = 'Перетворити втому на зусилля';
+    err.textContent = 'Не вдалося надіслати. Перевір інтернет і спробуй ще раз.';
+    return;
+  }
+  $('#thanks').textContent = `${name.split(' ')[0]}, класно, що ми збираємося разом.`;
+  $('#when').textContent = `Дату, час і всі подальші інструкції ми надішлемо на ${email}, щойно всі проголосують.`;
+  $('#form-step').classList.remove('on');
+  $('#final').classList.add('on');
+  document.body.classList.add('bloom');
+  window.scrollTo({top:0,behavior:'smooth'});
+  hearts(28);
+});
+}
+</script>
+</body>
+</html>
