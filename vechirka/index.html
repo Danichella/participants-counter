@@ -85,7 +85,7 @@ input[type=text],input[type=email],textarea{width:100%;min-height:50px;font-size
 textarea{min-height:80px;resize:vertical}
 input:focus,textarea:focus{border-color:var(--acc);outline:none}
 .small{font-size:14px;color:var(--mute)}
-.grid{display:grid;grid-template-columns:minmax(78px,auto) repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.grid{display:grid;grid-template-columns:minmax(78px,auto) repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
 .grid .h{font-size:13px;color:var(--mute);text-align:center;align-self:end;font-weight:700}
 .grid .d{font-size:14px;line-height:1.15;font-weight:700;background:none;border:0;text-align:left;cursor:pointer;padding:4px 0;min-height:44px}
 .grid .d small{display:block;font-weight:400;color:var(--mute);font-size:13px}
@@ -153,7 +153,7 @@ input:focus,textarea:focus{border-color:var(--acc);outline:none}
       <div class="field"><label class="f" for="role">Як ти повʼязаний(-а) з LMF? <span class="small">необовʼязково</span></label><input type="text" id="role" placeholder="Наприклад: програма, партнерства, волонтерю, друг команди"></div>
       <div class="field">
         <label class="f">Коли тобі зручно почати?</label>
-        <div class="small">Натисни на клітинки, які підходять. Натиснувши на дату, обереш увесь день.</div>
+        <div class="small">Обирай годину, з якої ти вільний(-а) щонайменше на 2 години. Натиснувши на дату, обереш увесь день.</div>
         <div class="grid" id="grid"></div>
       </div>
       <div class="field"><label class="f" for="wish">Чого б тобі хотілося від вечірки? <span class="small">необовʼязково</span></label><textarea id="wish" placeholder="Конкурс, тема для розмови, людина, з якою хочеш познайомитися"></textarea></div>
@@ -216,17 +216,17 @@ steps.forEach((s,i)=>{
 });
 
 /* ---------- date grid ---------- */
-const TIMES = ['16:00','17:00','18:00','19:00'];
+const TIMES = ['15:00','16:00','17:00'];
 const DAYS = ['2027-01-12','2027-01-13','2027-01-14','2027-01-15','2027-01-16','2027-01-18','2027-01-19','2027-01-20','2027-01-21','2027-01-22','2027-01-23'];
 const WD = ['неділя','понеділок','вівторок','середа','четвер','пʼятниця','субота'];
 const dt = d => { const [y,m,dd] = d.split('-').map(Number); return new Date(y, m-1, dd); };
-let html = `<div></div>${TIMES.map(t=>`<div class="h">${t}</div>`).join('')}`;
+let html = '';
 let lastWeek = -1;
 DAYS.forEach(d => {
   const x = dt(d), wk = x.getDate() < 18 ? 0 : 1;
   if (wk !== lastWeek) { html += `<div class="wk">${wk ? '18–23 січня' : '12–16 січня'}</div>`; lastWeek = wk; }
   html += `<button type="button" class="d" data-day="${d}">${x.getDate()} січня<small>${WD[x.getDay()]}</small></button>` +
-    TIMES.map(t => `<button type="button" class="c" aria-pressed="false" data-slot="${d} ${t}" aria-label="${x.getDate()} січня, ${t}">${t.slice(0,2)}</button>`).join('');
+    TIMES.map(t => `<button type="button" class="c" aria-pressed="false" data-slot="${d} ${t}" aria-label="${x.getDate()} січня, ${t}">з ${t}</button>`).join('');
 });
 $('#grid').innerHTML = html;
 $('#grid').addEventListener('click', e => {
