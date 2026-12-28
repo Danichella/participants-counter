@@ -7,143 +7,114 @@
 <meta name="description" content="Кілька чесних питань, вибір зручних дат і запрошення на вступну вечірку команди LMF 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0f1220;--ink:#eceaf4;--mute:#9a98ad;--card:#181c2e;--line:#2b3048;
-  --acc:#f5b301;--acc-ink:#1a1400;--pink:#ff6f91;--leaf:#3c9a5f;
-  --t:1.4s cubic-bezier(.6,.05,.2,1);
-}
-body.bloom{
-  --bg:#fff3d1;--ink:#2a1d0c;--mute:#7a6648;--card:#fffaf0;--line:#f0dcae;
+  --bg:#fff;--ink:#000;--mute:#6b6b6b;--line:#d9d9d9;--or:#e25728;
+  --lh:1.5;--o2:0;--o3:0;--dx:0px;--dy:0px;--o1:.10;
+  --t:1.6s cubic-bezier(.6,.05,.2,1);
 }
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
-body{
-  background:var(--bg);color:var(--ink);
-  font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;
-  transition:background var(--t),color var(--t);
-  min-height:100vh;min-height:100dvh;
-}
-h1,h2{font-family:Unbounded,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0 0 .5em}
-h1{font-size:clamp(30px,6vw,50px)}
-h2{font-size:clamp(24px,4.4vw,36px)}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;min-height:100dvh}
+h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.025em;margin:0 0 .5em}
+h1{font-size:clamp(32px,6vw,54px)}
+h2{font-size:clamp(24px,4vw,36px)}
 p{margin:0 0 1em}
 button,input,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 
-/* night sky */
-.sky{position:fixed;inset:0;pointer-events:none;z-index:0;transition:opacity var(--t)}
-.sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;animation:tw 4s infinite alternate}
-@keyframes tw{to{opacity:.1}}
-body.bloom .sky{opacity:0}
-.sun{position:fixed;width:60vmax;height:60vmax;border-radius:50%;right:-20vmax;top:-25vmax;z-index:0;pointer-events:none;
-  background:radial-gradient(circle,#ffd65c 0,#ffe7a1 35%,transparent 68%);opacity:0;transform:scale(.4);transition:opacity var(--t),transform 2.4s ease}
-body.bloom .sun{opacity:.9;transform:none}
+/* text field: the focus theme under load */
+.bg{position:fixed;inset:-4vh -4vw;z-index:0;pointer-events:none;overflow:hidden;font-weight:700;font-size:clamp(20px,3.2vw,40px);letter-spacing:-.02em;white-space:nowrap}
+.ly{position:absolute;inset:0;line-height:var(--lh);transition:transform var(--t),opacity var(--t),line-height var(--t)}
+.ly p{margin:0}
+.ly1{opacity:var(--o1)}
+.ly2{opacity:var(--o2);transform:translate(var(--dx),var(--dy))}
+.ly3{opacity:var(--o3);transform:translate(calc(var(--dx)*-1.6),calc(var(--dy)*1.7))}
+.bg .me{color:var(--or);opacity:0;transition:opacity 1.2s 1s}
+body.clear .bg .me{opacity:1}
 
-/* garden */
-.garden{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.garden .fl{position:absolute;bottom:-6px;transform-origin:bottom center;transform:scaleY(0);transition:transform 1.2s cubic-bezier(.3,1.4,.5,1)}
-body.bloom .garden .fl{transform:scaleY(1)}
-.garden .bee{position:absolute;width:44px;opacity:0;transition:opacity 1s}
-body.bloom .garden .bee{opacity:1}
-.bee.b1{animation:fly1 14s linear infinite}
-.bee.b2{animation:fly2 18s linear infinite}
-.bee.b3{animation:fly3 11s linear infinite}
-@keyframes fly1{0%{left:-8%;top:30%}25%{top:18%}50%{top:36%}75%{top:22%}100%{left:108%;top:30%}}
-@keyframes fly2{0%{left:108%;top:55%;transform:scaleX(-1)}30%{top:45%}60%{top:62%}100%{left:-8%;top:50%;transform:scaleX(-1)}}
-@keyframes fly3{0%{left:20%;top:80%}25%{left:35%;top:68%}50%{left:55%;top:76%}75%{left:70%;top:66%}100%{left:20%;top:80%}}
-.bee svg{animation:buzz .25s infinite alternate}
-@keyframes buzz{to{transform:translateY(-3px)}}
-.heart{position:fixed;bottom:-40px;z-index:0;pointer-events:none;animation:rise linear forwards}
-@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
-
-/* layout */
-main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:clamp(20px,5vw,48px) 18px 140px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--mute);margin-bottom:clamp(28px,8vh,80px);font-size:15px}
-.brand b{font-family:Unbounded,sans-serif;color:var(--acc);font-size:17px}
-.step{display:none;animation:in .7s ease both}
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:clamp(20px,5vw,48px) 18px 120px}
+.panel{background:rgba(255,255,255,.93);box-shadow:0 0 0 18px rgba(255,255,255,.93);}
+.brand{display:flex;align-items:baseline;gap:12px;margin-bottom:clamp(28px,9vh,90px);font-size:15px;color:var(--mute)}
+.brand b{color:var(--or);font-size:24px;letter-spacing:-.03em}
+.step{display:none;animation:in .6s ease both}
 .step.on{display:block}
-@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
 .dots{display:flex;gap:6px;margin-bottom:22px}
-.dots span{width:28px;height:4px;border-radius:2px;background:var(--line)}
-.dots span.d{background:var(--acc)}
-.lead{font-size:clamp(18px,2.4vw,20px);color:var(--mute);max-width:36em}
+.dots span{width:28px;height:3px;background:var(--line)}
+.dots span.d{background:var(--ink)}
+.lead{font-size:clamp(18px,2.3vw,20px);color:var(--mute);max-width:36em}
 .qwrap{position:relative;min-height:150px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;border:0;cursor:pointer;font-weight:700;font-size:18px;transition:transform .2s,background .3s}
-.yes{background:var(--acc);color:var(--acc-ink)}
-.yes:hover{transform:scale(1.05)}
-.no{background:transparent;color:var(--mute);border:2px solid var(--line);margin-left:12px;position:relative;transition:left .35s,top .35s,transform .3s,opacity .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:0;border:0;cursor:pointer;font-weight:700;font-size:18px;transition:background .2s,color .2s,transform .3s,opacity .3s}
+.yes{background:var(--ink);color:#fff}
+.yes:hover{background:var(--or)}
+.no{background:#fff;color:var(--mute);border:1.5px solid var(--line);margin-left:10px;position:relative;transition:left .35s,top .35s,transform .3s,opacity .3s}
 .no.shy{position:absolute}
-.hint{min-height:1.6em;margin-top:18px;color:var(--pink);font-weight:600;transition:opacity .3s}
+.hint{min-height:1.6em;margin-top:18px;color:var(--or);font-weight:700}
 
-/* form */
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,30px);margin-top:22px;transition:background var(--t),border-color var(--t)}
+form.card{margin-top:26px;border-top:2px solid var(--ink);padding-top:22px}
 label.f{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
-.field{margin-bottom:18px}
-input[type=text],input[type=email],textarea{width:100%;min-height:50px;font-size:16px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:transparent}
+.field{margin-bottom:20px}
+input[type=text],input[type=email],textarea{width:100%;min-height:50px;font-size:16px;padding:12px 14px;border-radius:0;border:1.5px solid var(--line);background:#fff}
 textarea{min-height:80px;resize:vertical}
-input:focus,textarea:focus{border-color:var(--acc);outline:none}
-.small{font-size:14px;color:var(--mute)}
-.grid{display:grid;grid-template-columns:minmax(78px,auto) repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
-.grid .h{font-size:13px;color:var(--mute);text-align:center;align-self:end;font-weight:700}
+input:focus,textarea:focus{border-color:var(--ink);outline:none}
+.small{font-size:14px;color:var(--mute);font-weight:400}
+.grid{display:grid;grid-template-columns:minmax(84px,auto) repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
 .grid .d{font-size:14px;line-height:1.15;font-weight:700;background:none;border:0;text-align:left;cursor:pointer;padding:4px 0;min-height:44px}
 .grid .d small{display:block;font-weight:400;color:var(--mute);font-size:13px}
-.grid .c{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:14px;font-weight:700;color:var(--mute);transition:background .15s,color .15s,border-color .15s}
-.grid .c[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-.grid .wk{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:8px;font-weight:700}
-.err{color:var(--pink);font-weight:600;min-height:1.4em;margin:8px 0 0}
-.send{width:100%;margin-top:10px}
+.grid .c{min-height:44px;border-radius:0;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:14px;font-weight:700;color:var(--mute);transition:background .15s,color .15s,border-color .15s}
+.grid .c:hover{border-color:var(--ink)}
+.grid .c[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
+.grid .wk{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:10px;font-weight:700}
+.err{color:var(--or);font-weight:700;min-height:1.4em;margin:8px 0 0}
+.send{width:100%;margin-top:8px}
 .send[disabled]{opacity:.6;cursor:wait}
-.demo{position:fixed;left:50%;top:10px;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;transform:translateX(-50%);z-index:5;background:#333a;color:#fff;font-size:13px;padding:6px 14px;border-radius:99px;backdrop-filter:blur(4px)}
+.demo{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:5;background:#000;color:#fff;font-size:13px;padding:6px 14px;white-space:nowrap}
 
-/* final */
-.final h1{color:var(--ink)}
-.plan{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px}
-.plan li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
-.plan li svg{width:36px;height:36px}
-.plan b{display:block}
-.note{background:#ffe08a;color:#3a2a00;border-radius:18px;padding:16px 18px;font-weight:600}
+.final h1 .nm{color:var(--or)}
+.plan{list-style:none;padding:0;margin:22px 0 26px;border-top:2px solid var(--ink)}
+.plan li{padding:14px 0;border-bottom:1px solid var(--line)}
+.plan b{display:block;font-size:18px}
+.note{border-left:3px solid var(--or);padding:4px 0 4px 16px;font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="sky" id="sky"></div>
-<div class="sun"></div>
-<div class="garden" id="garden"></div>
+<div class="bg" id="bg" aria-hidden="true"></div>
 
 <main>
-  <div class="brand"><b>LMF 2027</b> · вступна вечірка команди</div>
+  <div class="brand"><b>LMF</b> 2027 · вступна вечірка команди</div>
 
-  <section class="step on" data-q="0">
+  <section class="step on panel" data-q="0">
     <div class="dots"></div>
     <h1>Привіт. Чи відчуваєш ти втому від зовнішнього світу?</h1>
     <p class="lead">Новини, тривоги, рішення, які треба ухвалювати швидше, ніж встигаєш подумати.</p>
     <div class="qwrap"><button class="btn yes">Так</button><button class="btn no">Ні</button><div class="hint"></div></div>
   </section>
 
-  <section class="step" data-q="1">
+  <section class="step panel" data-q="1">
     <div class="dots"></div>
     <h1>Чи буває, що виснажує не швидкість, а зусилля все це зрозуміти?</h1>
     <p class="lead">Розібратися, вирішити, втримати в голові. Світ вимагає від нас дедалі більше роботи, щоб просто бачити його ясно.</p>
     <div class="qwrap"><button class="btn yes">Так</button><button class="btn no">Ні</button><div class="hint"></div></div>
   </section>
 
-  <section class="step" data-q="2">
+  <section class="step panel" data-q="2">
     <div class="dots"></div>
     <h1>Хотілося хоч раз махнути рукою: «та нічого вже не зміниться»?</h1>
     <p class="lead">Цинізм здається легким виходом. Він майже нічого не коштує, тому й нічого не дає.</p>
     <div class="qwrap"><button class="btn yes">Так</button><button class="btn no">Ні</button><div class="hint"></div></div>
   </section>
 
-  <section class="step" data-q="3">
+  <section class="step panel" data-q="3">
     <div class="dots"></div>
     <h1>І попри все це ти продовжуєш будувати?</h1>
     <p class="lead">Тексти, редакції, команди, проєкти, звʼязки між людьми. Позиція того, хто будує, складніша. Але саме вона щось змінює.</p>
     <div class="qwrap"><button class="btn yes">Так</button><button class="btn no">Ні</button><div class="hint"></div></div>
   </section>
 
-  <section class="step" id="form-step">
+  <section class="step panel" id="form-step">
     <h2>Тоді ти з нами.</h2>
     <p class="lead">У середині січня збираємо команду LMF на вступну вечірку, десь на 2–4 години. Познач усі дні й години початку, коли тобі зручно. Ми оберемо момент, коли зможе більшість.</p>
     <form class="card" id="form" novalidate>
@@ -162,14 +133,14 @@ input:focus,textarea:focus{border-color:var(--acc);outline:none}
     </form>
   </section>
 
-  <section class="step final" id="final">
+  <section class="step final panel" id="final">
     <h1 id="thanks">Класно, що ми збираємося разом.</h1>
-    <p class="lead" style="color:var(--ink)">Пропоную перетворювати нашу втому на колективну спроможність будувати. У нашому випадку будувати найкращу міждисциплінарну конференцію LMF 2027.</p>
+    <p class="lead">Пропоную перетворювати нашу втому на колективну спроможність будувати. У нашому випадку будувати найкращу міждисциплінарну конференцію LMF 2027.</p>
 
-    <h2 style="margin-top:28px">Запрошуємо тебе на вступну вечірку команди LMF 2027</h2>
+    <h2 style="margin-top:34px">Запрошуємо тебе на вступну вечірку команди LMF 2027</h2>
     <ul class="plan" id="plan"></ul>
     <p class="note" id="when">Дату, час і всі подальші інструкції ми надішлемо на твій email, щойно всі проголосують.</p>
-    <p class="lead" style="color:var(--ink);margin-top:22px">Якщо в тебе є ідея або ти хочеш долучитися до організації, пиши мені у відповідь на лист-запрошення. Я буду дуже-дуже рада тебе бачити, навіть якщо час, який ти можеш на це виділити, обмежений.</p>
+    <p class="lead" style="margin-top:22px">Якщо в тебе є ідея або ти хочеш долучитися до організації, пиши мені у відповідь на лист-запрошення. Я буду дуже-дуже рада тебе бачити, навіть якщо час, який ти можеш на це виділити, обмежений.</p>
   </section>
 </main>
 
@@ -180,8 +151,22 @@ const API = (window.LMF_API||"").trim();
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* ---------- stars ---------- */
-$('#sky').innerHTML = Array.from({length:70},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*4).toFixed(1)}s"></i>`).join('');
+/* ---------- text field ---------- */
+const PH = 'Age of Acceleration, Age of Fatigue: How Do We Keep the Story Going?   ';
+const lines = n => Array.from({length:n},(_,i)=>`<p style="margin-left:-${(i*137)%900}px">${PH.repeat(5)}</p>`).join('');
+$('#bg').innerHTML = `<div class="ly ly1" id="ly1">${lines(60)}</div><div class="ly ly2">${lines(60)}</div><div class="ly ly3">${lines(60)}</div>`;
+const LV = [
+  {lh:1.6,o1:.10,o2:0,o3:0,dx:0,dy:0},
+  {lh:1.25,o1:.11,o2:.07,o3:0,dx:14,dy:9},
+  {lh:1.0,o1:.12,o2:.09,o3:.07,dx:22,dy:13},
+  {lh:.82,o1:.13,o2:.11,o3:.09,dx:30,dy:7},
+  {lh:1.15,o1:.11,o2:.06,o3:.04,dx:18,dy:11},
+  {lh:2.3,o1:.09,o2:.025,o3:.018,dx:40,dy:26},
+];
+const setLevel = k => { const v = LV[k], r = document.documentElement.style;
+  r.setProperty('--lh', v.lh); r.setProperty('--o1', v.o1); r.setProperty('--o2', v.o2); r.setProperty('--o3', v.o3);
+  r.setProperty('--dx', v.dx+'px'); r.setProperty('--dy', v.dy+'px'); };
+setLevel(0);
 
 /* ---------- questions ---------- */
 const steps = [...document.querySelectorAll('[data-q]')];
@@ -211,6 +196,7 @@ steps.forEach((s,i)=>{
     s.classList.remove('on');
     const next = steps[i+1] || $('#form-step');
     next.classList.add('on');
+    setLevel(i+1);
     window.scrollTo({top:0,behavior:'smooth'});
     if (!steps[i+1]) setTimeout(()=>$('#name').focus({preventScroll:true}), 400);
   });
@@ -240,42 +226,13 @@ $('#grid').addEventListener('click', e => {
   }
 });
 
-/* ---------- garden ---------- */
-const flower = (c1, c2, h) => `<svg width="70" height="${h}" viewBox="0 0 70 ${h}"><path d="M35 ${h} C33 ${h*0.6} 38 ${h*0.4} 35 40" stroke="#3c9a5f" stroke-width="4" fill="none"/><ellipse cx="22" cy="${h*0.7}" rx="12" ry="5" fill="#4fb16f" transform="rotate(-30 22 ${h*0.7})"/><ellipse cx="48" cy="${h*0.58}" rx="12" ry="5" fill="#4fb16f" transform="rotate(30 48 ${h*0.58})"/>${[0,60,120,180,240,300].map(a=>`<ellipse cx="35" cy="22" rx="9" ry="16" fill="${c1}" transform="rotate(${a} 35 36)"/>`).join('')}<circle cx="35" cy="36" r="9" fill="${c2}"/></svg>`;
-const beeSvg = `<svg viewBox="0 0 60 44" width="44"><ellipse cx="24" cy="10" rx="11" ry="8" fill="#fff" opacity=".85"/><ellipse cx="36" cy="10" rx="10" ry="7" fill="#fff" opacity=".7"/><ellipse cx="30" cy="27" rx="18" ry="13" fill="#f5b301"/><path d="M24 15v24M33 14v26" stroke="#2a1d0c" stroke-width="5"/><circle cx="46" cy="25" r="7" fill="#2a1d0c"/><circle cx="48" cy="23" r="1.6" fill="#fff"/><path d="M12 27l-6 0" stroke="#2a1d0c" stroke-width="3"/></svg>`;
-const COLS = [['#ff6f91','#f5b301'],['#ffffff','#f5b301'],['#ffb3c7','#ff6f91'],['#9b7bff','#ffd65c'],['#ff9f43','#7a3b00']];
-function buildGarden(){
-  const n = Math.max(6, Math.round(innerWidth/90));
-  let g = '';
-  for (let i=0;i<n;i++){
-    const [a,b] = COLS[i%COLS.length], h = 110 + Math.round(Math.random()*120);
-    g += `<div class="fl" style="left:${(i/n)*100 + Math.random()*4 - 2}%;transition-delay:${(.3+Math.random()*1.2).toFixed(2)}s">${flower(a,b,h)}</div>`;
-  }
-  g += `<div class="bee b1">${beeSvg}</div><div class="bee b2">${beeSvg}</div><div class="bee b3">${beeSvg}</div>`;
-  $('#garden').innerHTML = g;
-}
-buildGarden();
-function hearts(k){
-  for (let i=0;i<k;i++) setTimeout(()=>{
-    const h = document.createElement('div');
-    h.className = 'heart';
-    const s = 18 + Math.random()*26;
-    h.style.left = Math.random()*100+'vw';
-    h.style.animationDuration = (5+Math.random()*5)+'s';
-    h.innerHTML = `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path fill="${['#ff6f91','#ff3d68','#ffb3c7','#f5b301'][i%4]}" d="M12 21s-7.5-4.6-9.6-9.2C.8 8.3 3 4.5 6.6 4.5c2.1 0 3.7 1.2 5.4 3.1 1.7-1.9 3.3-3.1 5.4-3.1 3.6 0 5.8 3.8 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>`;
-    document.body.appendChild(h);
-    setTimeout(()=>h.remove(), 11000);
-  }, i*260);
-}
-
 /* ---------- final plan ---------- */
-const ico = (p) => `<svg viewBox="0 0 36 36">${p}</svg>`;
 const PLAN = [
-  [ico('<circle cx="18" cy="18" r="16" fill="#f5b301"/><circle cx="18" cy="18" r="7" fill="#fff3d1"/>'), 'Фокусна тема і хто чим займається', 'Почнемо з офіційнішої частини: розкажемо про тему LMF 2027 і познайомимо з ролями в команді та design approach.'],
-  [ico('<path d="M6 30 L18 6 L30 30Z" fill="#ff6f91"/><circle cx="18" cy="22" r="4" fill="#fff3d1"/>'), 'Як ми працюємо разом', 'Design approach, спільні правила роботи і з чим до кого звертатися.'],
-  [ico('<path d="M18 31s-11-6.5-13.6-13C2.5 13 5.6 7 10.6 7c3 0 5.2 1.7 7.4 4.3C20.2 8.7 22.4 7 25.4 7c5 0 8.1 6 6.2 11C29 24.5 18 31 18 31z" fill="#ff6f91"/>'), 'Неформальна частина', 'Розмови, ігри і час просто побути разом.'],
+  ['Фокусна тема і хто чим займається', 'Почнемо з офіційнішої частини: розкажемо про тему LMF 2027 і познайомимо з ролями в команді та design approach.'],
+  ['Як ми працюємо разом', 'Design approach, спільні правила роботи і з чим до кого звертатися.'],
+  ['Неформальна частина', 'Розмови, ігри і час просто побути разом.'],
 ];
-$('#plan').innerHTML = PLAN.map(([i,t,d]) => `<li>${i}<div><b>${t}</b>${d}</div></li>`).join('');
+$('#plan').innerHTML = PLAN.map(([t,d]) => `<li><b>${t}</b>${d}</li>`).join('');
 
 /* ---------- submit ---------- */
 if (!API) { const b = document.createElement('div'); b.className='demo'; b.textContent='Демо: відповіді поки не зберігаються'; document.body.appendChild(b); }
@@ -300,13 +257,16 @@ $('#form').addEventListener('submit', async e => {
     err.textContent = 'Не вдалося надіслати. Перевір інтернет і спробуй ще раз.';
     return;
   }
-  $('#thanks').textContent = `${name.split(' ')[0]}, класно, що ми збираємося разом.`;
+  const first = name.split(' ')[0];
+  $('#thanks').innerHTML = `<span class="nm">${esc(first)}</span>, класно, що ми збираємося разом.`;
   $('#when').textContent = `Дату, час і всі подальші інструкції ми надішлемо на ${email}, щойно всі проголосують.`;
   $('#form-step').classList.remove('on');
   $('#final').classList.add('on');
-  document.body.classList.add('bloom');
+  setLevel(5);
+  const ln = [...document.querySelectorAll('#ly1 p')];
+  [2,5,9,14].forEach(k => { const p = ln[k]; if (!p) return; p.style.marginLeft = (k*-37)+'px'; const sp = document.createElement('span'); sp.className = 'me'; sp.textContent = name + '   '; p.prepend(sp); });
+  document.body.classList.add('clear');
   window.scrollTo({top:0,behavior:'smooth'});
-  hearts(28);
 });
 }
 </script>

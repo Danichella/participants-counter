@@ -7,36 +7,36 @@
 <title>LMF 2027 · Хто коли може</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff3d1;--ink:#2a1d0c;--mute:#7a6648;--card:#fffaf0;--line:#f0dcae;--acc:#f5b301;--pink:#ff6f91}
+:root{--bg:#fff;--ink:#000;--mute:#6b6b6b;--card:#fff;--line:#d9d9d9;--acc:#e25728;--pink:#000}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 main{max-width:1000px;margin:0 auto;padding:28px 16px 80px}
-h1{font:700 clamp(28px,5vw,44px)/1.08 Unbounded,sans-serif;margin:0 0 8px}
-h2{font:700 20px/1.2 Unbounded,sans-serif;margin:36px 0 12px}
+h1{font:700 clamp(30px,5vw,48px)/1.05 Inter,sans-serif;letter-spacing:-.025em;margin:0 0 8px}
+h2{font:700 22px/1.2 Inter,sans-serif;letter-spacing:-.02em;margin:36px 0 12px}
 .mute{color:var(--mute)}
 .key{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.key input{flex:1 1 200px;min-height:48px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff}
-button{min-height:48px;padding:0 22px;border-radius:99px;border:0;background:var(--acc);font:inherit;font-weight:700;cursor:pointer}
+.key input{flex:1 1 200px;min-height:48px;font:inherit;font-size:16px;padding:10px 14px;border-radius:0;border:1.5px solid var(--line);background:#fff}
+button{min-height:48px;padding:0 22px;border-radius:0;border:0;background:#000;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .stats{display:flex;gap:28px;flex-wrap:wrap;margin:22px 0}
-.stats b{display:block;font:700 40px/1 Unbounded,sans-serif}
+.stats b{display:block;font:700 44px/1 Inter,sans-serif;letter-spacing:-.03em}
 .top{display:grid;gap:10px}
-.row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.top{border-top:2px solid #000}.row{border-bottom:1px solid var(--line);padding:14px 0}
 .row .t{display:flex;justify-content:space-between;gap:10px;font-weight:700}
-.bar{height:10px;border-radius:5px;background:var(--line);margin:8px 0 6px;overflow:hidden}
+.bar{height:8px;background:var(--line);margin:8px 0 6px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--acc)}
-.row:first-child .bar i{background:var(--pink)}
+.bar i{background:#000}.row:first-child .bar i{background:var(--acc)}
 .row .who{font-size:14px;color:var(--mute)}
 .heat{overflow-x:auto}
 table{border-collapse:separate;border-spacing:4px}
 th{font-size:13px;color:var(--mute);font-weight:700;text-align:left;padding:2px 6px}
-td{text-align:center;font-weight:700;border-radius:10px;padding:10px 4px;min-width:44px}
+td{text-align:center;font-weight:700;padding:10px 4px;min-width:44px}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
-.p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.p{border-top:2px solid #000;padding:12px 14px;font-size:14px}
 .p b{font-size:16px}
-.err{color:#c0284d;font-weight:600}
-.demo{background:#ffe08a;border-radius:12px;padding:8px 12px;font-size:14px;display:inline-block}
+.err{color:var(--acc);font-weight:600}
+.demo{background:#000;color:#fff;padding:8px 12px;font-size:14px;display:inline-block}
 </style>
 </head>
 <body>
@@ -72,7 +72,7 @@ function render(people, demo){
     return `<div class="row"><div class="t"><span>${esc(label(d))}, ${esc(t)}</span><span>${count[s]} з ${n}</span></div><div class="bar"><i style="width:${count[s]/n*100}%"></i></div><div class="who">Можуть: ${names[s].map(esc).join(', ')}${missing.length ? `<br>Не можуть: ${missing.map(esc).join(', ')}` : ''}</div></div>`;
   }).join('') + '</div>';
   h += '<h2>Уся картина</h2><div class="heat"><table><tr><th></th>' + times.map(t => `<th>${esc(t)}</th>`).join('') + '</tr>' +
-    days.map(d => `<tr><th>${esc(label(d))}</th>` + times.map(t => { const c = count[d+' '+t]||0, a = c/max; return `<td style="background:rgba(245,179,1,${(0.08+a*0.92).toFixed(2)})" title="${esc((names[d+' '+t]||[]).join(', '))}">${c||''}</td>`; }).join('') + '</tr>').join('') + '</table></div>';
+    days.map(d => `<tr><th>${esc(label(d))}</th>` + times.map(t => { const c = count[d+' '+t]||0, a = c/max; return `<td style="background:rgba(226,87,40,${(0.08+a*0.92).toFixed(2)})" title="${esc((names[d+' '+t]||[]).join(', '))}">${c||''}</td>`; }).join('') + '</tr>').join('') + '</table></div>';
   h += '<h2>Хто відповів</h2><div class="people">' + people.map(p => `<div class="p"><b>${esc(p.name)}</b>${p.role ? `<div class="mute">${esc(p.role)}</div>` : ''}${p.wish ? `<div>«${esc(p.wish)}»</div>` : ''}<div class="mute">${p.slots.length} зручних слотів</div></div>`).join('') + '</div>';
   $('#out').innerHTML = h;
 }
