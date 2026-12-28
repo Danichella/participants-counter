@@ -77,11 +77,25 @@ input:focus,textarea:focus{border-color:var(--ink);outline:none}
 .plan li{padding:14px 0;border-bottom:1px solid var(--line)}
 .plan b{display:block;font-size:18px}
 .note{border-left:3px solid var(--or);padding:4px 0 4px 16px;font-weight:700}
+
+/* final: garden in LMF colours */
+.garden{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.garden .fl{position:absolute;bottom:-4px;transform-origin:bottom center;transform:scaleY(0);transition:transform 1.3s cubic-bezier(.3,1.5,.5,1)}
+body.clear .garden .fl{transform:scaleY(1)}
+.garden .fl svg{display:block;animation:sway 5s ease-in-out infinite alternate;transform-origin:bottom center}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.flight{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;opacity:0;transition:opacity 1s 1.2s}
+body.clear .flight{opacity:1}
+.pop{position:fixed;bottom:-40px;z-index:2;pointer-events:none;font-weight:700;color:var(--or);letter-spacing:-.02em;animation:rise linear forwards}
+@media(max-width:700px){.garden{z-index:2}main{padding-bottom:190px}}
+@keyframes rise{to{transform:translateY(-112vh) rotate(var(--r));opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="bg" id="bg" aria-hidden="true"></div>
+<div class="garden" id="garden" aria-hidden="true"></div>
+<svg class="flight" id="flight" aria-hidden="true"></svg>
 
 <main>
   <div class="brand"><b>LMF</b> 2027 · вступна вечірка команди</div>
@@ -226,6 +240,59 @@ $('#grid').addEventListener('click', e => {
   }
 });
 
+
+/* ---------- garden & bees (final screen) ---------- */
+const OR = '#e25728', TINT = '#f6c3b1';
+const stem = h => `<path d="M40 ${h} C37 ${h*.65} 44 ${h*.4} 40 44" stroke="#000" stroke-width="2.2" fill="none"/><path d="M40 ${h*.72} q-20 -6 -24 -20 q16 2 24 20z" fill="${TINT}" stroke="#000" stroke-width="1.5"/><path d="M40 ${h*.58} q20 -6 24 -20 q-16 2 -24 20z" fill="${TINT}" stroke="#000" stroke-width="1.5"/>`;
+const FLOWERS = [
+  h => `${stem(h)}${[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="40" cy="22" rx="7" ry="15" fill="#fff" stroke="#000" stroke-width="1.5" transform="rotate(${a} 40 36)"/>`).join('')}<circle cx="40" cy="36" r="8" fill="${OR}" stroke="#000" stroke-width="1.5"/>`,
+  h => `${stem(h)}${[0,72,144,216,288].map(a=>`<circle cx="40" cy="23" r="11" fill="${OR}" transform="rotate(${a} 40 36)"/>`).join('')}<circle cx="40" cy="36" r="7" fill="#000"/>`,
+  h => `${stem(h)}<path d="M26 22 L32 34 L40 18 L48 34 L54 22 L52 44 Q40 54 28 44 Z" fill="${OR}" stroke="#000" stroke-width="1.5"/>`,
+  h => `${stem(h)}${[0,60,120,180,240,300].map(a=>`<path d="M40 36 L34 14 Q40 8 46 14 Z" fill="${TINT}" stroke="#000" stroke-width="1.5" transform="rotate(${a} 40 36)"/>`).join('')}<circle cx="40" cy="36" r="6" fill="#000"/><circle cx="40" cy="36" r="2.5" fill="${OR}"/>`,
+];
+function buildGarden(){
+  const n = Math.max(7, Math.round(innerWidth/80)); let g = '';
+  for (let i=0;i<n;i++){
+    const h = (innerWidth<700 ? 70 : 100) + Math.round(Math.random()*(innerWidth<700 ? 60 : 140)), f = FLOWERS[i % FLOWERS.length];
+    g += `<div class="fl" style="left:${(i/n)*100 + Math.random()*3 - 1.5}%;transition-delay:${(.4+Math.random()*1.4).toFixed(2)}s"><svg width="80" height="${h}" viewBox="0 0 80 ${h}" style="animation-delay:-${(Math.random()*5).toFixed(1)}s">${f(h)}</svg></div>`;
+  }
+  $('#garden').innerHTML = g;
+}
+const BEE = `<g transform="translate(-22,-16)"><ellipse cx="18" cy="8" rx="9" ry="7" fill="#fff" stroke="#000" stroke-width="1.5"/><ellipse cx="28" cy="7" rx="8" ry="6" fill="#fff" stroke="#000" stroke-width="1.5"/><ellipse cx="22" cy="20" rx="15" ry="10" fill="${OR}" stroke="#000" stroke-width="1.5"/><path d="M17 11v18M25 10v20" stroke="#000" stroke-width="4"/><circle cx="36" cy="18" r="5.5" fill="#000"/><path d="M7 20h-5" stroke="#000" stroke-width="2"/></g>`;
+function buildBees(){
+  const W = innerWidth, H = innerHeight, sv = $('#flight');
+  sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let out = '';
+  const narrow = W < 700, NB = narrow ? 2 : 3, amp = narrow ? .06 : .3, arc = narrow ? .05 : .18;
+  for (let b=0;b<NB;b++){
+    const y0 = narrow ? H*(b ? .86 : .08) : H*(.15 + b*.28);
+    let d = `M ${-60} ${y0.toFixed(0)}`;
+    const seg = 5;
+    for (let k=1;k<=seg;k++){
+      const x = -60 + (W+120)*k/seg, y = y0 + (Math.random()-.5)*H*amp;
+      const cx = x - (W+120)/seg/2, cy = y + (k%2 ? -1 : 1)*H*arc;
+      d += ` Q ${cx.toFixed(0)} ${cy.toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)}`;
+    }
+    const dur = (10 + b*3.5).toFixed(1), rev = b===1;
+    out += `<mask id="m${b}"><path d="${d}" stroke="#fff" stroke-width="6" fill="none" pathLength="1" stroke-dasharray="1 1"><animate attributeName="stroke-dashoffset" values="${rev?'-1;-2':'1;0'}" dur="${dur}s" begin="${b*1.3}s" repeatCount="indefinite"/></path></mask>
+      <path d="${d}" stroke="${OR}" stroke-width="1.6" fill="none" stroke-dasharray="2 7" stroke-linecap="round" mask="url(#m${b})" opacity=".85"/>
+      <g opacity="0"><g transform="scale(${narrow ? .75 : 1})">${BEE}</g><set attributeName="opacity" to="1" begin="${b*1.3}s"/><animateMotion dur="${dur}s" begin="${b*1.3}s" repeatCount="indefinite" rotate="auto" ${rev?'keyPoints="1;0" keyTimes="0;1" calcMode="linear"':''} path="${d}"/></g>`;
+  }
+  sv.innerHTML = out;
+}
+function pops(k){
+  const W = ['так','так!','ТАК','так','+','*','LMF'];
+  for (let i=0;i<k;i++) setTimeout(()=>{
+    const e = document.createElement('div'); e.className = 'pop';
+    e.textContent = W[i % W.length];
+    e.style.left = (Math.random()*94)+'vw'; e.style.fontSize = (16+Math.random()*26)+'px';
+    e.style.setProperty('--r', ((Math.random()-.5)*60)+'deg');
+    e.style.animationDuration = (6+Math.random()*5)+'s';
+    if (i%3===0) e.style.color = '#000';
+    document.body.appendChild(e); setTimeout(()=>e.remove(), 12000);
+  }, i*280);
+}
+
 /* ---------- final plan ---------- */
 const PLAN = [
   ['Фокусна тема і хто чим займається', 'Почнемо з офіційнішої частини: розкажемо про тему LMF 2027 і познайомимо з ролями в команді та design approach.'],
@@ -265,7 +332,9 @@ $('#form').addEventListener('submit', async e => {
   setLevel(5);
   const ln = [...document.querySelectorAll('#ly1 p')];
   [2,5,9,14].forEach(k => { const p = ln[k]; if (!p) return; p.style.marginLeft = (k*-37)+'px'; const sp = document.createElement('span'); sp.className = 'me'; sp.textContent = name + '   '; p.prepend(sp); });
+  buildGarden(); buildBees();
   document.body.classList.add('clear');
+  pops(innerWidth < 700 ? 12 : 24);
   window.scrollTo({top:0,behavior:'smooth'});
 });
 }
