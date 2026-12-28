@@ -58,23 +58,23 @@ function sendInvite_(name, email) {
   const first = name.split(' ')[0];
   const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const html = `
-  <div style="background:#fff3d1;padding:32px 16px;font-family:Arial,sans-serif;color:#2a1d0c">
-   <div style="max-width:560px;margin:0 auto;background:#fffaf0;border-radius:20px;padding:28px;border:1px solid #f0dcae">
-    <p style="font-size:28px;margin:0 0 4px">🌼 🐝 💛</p>
-    <h1 style="font-size:24px;margin:0 0 16px">${esc(first)}, класно, що ми збираємося разом!</h1>
+  <div style="background:#ffffff;padding:32px 16px;font-family:Inter,Arial,sans-serif;color:#000000">
+   <div style="max-width:560px;margin:0 auto;padding:8px 4px">
+    <p style="font-size:26px;font-weight:700;color:#e25728;margin:0 0 28px;letter-spacing:-1px">LMF <span style="color:#000;font-size:15px;font-weight:400;letter-spacing:0">2027 · вступна вечірка команди</span></p>
+    <h1 style="font-size:28px;line-height:1.1;margin:0 0 16px;letter-spacing:-.5px"><span style="color:#e25728">${esc(first)}</span>, класно, що ми збираємося разом!</h1>
     <p style="font-size:16px;line-height:1.55">Пропоную перетворювати нашу втому на колективну спроможність будувати. У нашому випадку будувати найкращу міждисциплінарну конференцію LMF 2027.</p>
-    <h2 style="font-size:19px;margin:24px 0 10px">Запрошуємо тебе на вступну вечірку команди LMF 2027</h2>
-    <p style="font-size:16px;line-height:1.55;margin:0 0 6px">🌞 <b>Фокусна тема і хто чим займається.</b> Розкажемо про тему LMF 2027 і познайомимо з ролями в команді та design approach.</p>
-    <p style="font-size:16px;line-height:1.55;margin:0 0 6px">🔺 <b>Як ми працюємо разом.</b> Design approach, спільні правила і з чим до кого звертатися.</p>
-    <p style="font-size:16px;line-height:1.55;margin:0 0 16px">💗 <b>Неформальна частина.</b> Розмови, ігри і час просто побути разом.</p>
-    <p style="background:#ffe08a;border-radius:14px;padding:14px 16px;font-size:16px;margin:0">Дату, час і всі подальші інструкції ми надішлемо на цю адресу, щойно всі проголосують.</p>
+    <h2 style="font-size:20px;margin:28px 0 0;padding-bottom:10px;border-bottom:2px solid #000">Запрошуємо тебе на вступну вечірку команди LMF 2027</h2>
+    <p style="font-size:16px;line-height:1.55;margin:0;padding:12px 0;border-bottom:1px solid #d9d9d9"><b>Фокусна тема і хто чим займається.</b> Розкажемо про тему LMF 2027 і познайомимо з ролями в команді та design approach.</p>
+    <p style="font-size:16px;line-height:1.55;margin:0;padding:12px 0;border-bottom:1px solid #d9d9d9"><b>Як ми працюємо разом.</b> Design approach, спільні правила і з чим до кого звертатися.</p>
+    <p style="font-size:16px;line-height:1.55;margin:0;padding:12px 0;border-bottom:1px solid #d9d9d9"><b>Неформальна частина.</b> Розмови, ігри і час просто побути разом.</p>
+    <p style="border-left:3px solid #e25728;padding:4px 0 4px 14px;font-size:16px;font-weight:700;margin:20px 0 0">Дату, час і всі подальші інструкції ми надішлемо на цю адресу, щойно всі проголосують.</p>
     <p style="font-size:16px;line-height:1.55;margin:16px 0 0">Якщо в тебе є ідея або ти хочеш долучитися до організації, просто відповідай на цей лист. Я буду дуже-дуже рада тебе бачити, навіть якщо час, який ти можеш на це виділити, обмежений.</p>
-    <p style="font-size:14px;color:#7a6648;margin:20px 0 0">Змінилися плани? Просто пройди <a href="${SITE_URL}" style="color:#b07d00">сторінку</a> ще раз з тим самим email.</p>
+    <p style="font-size:14px;color:#6b6b6b;margin:20px 0 0">Змінилися плани? Просто пройди <a href="${SITE_URL}" style="color:#e25728">сторінку</a> ще раз з тим самим email.</p>
    </div>
   </div>`;
   MailApp.sendEmail({
     to: email,
-    subject: 'LMF 2027: запрошення на вступну вечірку команди 🐝',
+    subject: 'LMF 2027: запрошення на вступну вечірку команди',
     htmlBody: html,
     name: 'Команда LMF 2027',
     body: `${first}, класно, що ми збираємося разом! Запрошуємо тебе на вступну вечірку команди LMF 2027. Дату, час і всі подальші інструкції надішлемо на цю адресу, щойно всі проголосують.`,
